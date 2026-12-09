@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>SMART AI — Market Analyzer</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#0d1524;--line:#25334b;--text:#eef4ff;--muted:#91a2bd;--blue:#65a8ff;--green:#32d296;--red:#ff687d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c3155 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.8px;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#65a8ff,#8a6bff);display:grid;place-items:center;color:#07101f;font-weight:900}
+select,input,button{font:inherit}.lang,select,input{background:#0b1322;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;width:100%;outline:none}.lang{width:auto;padding:9px 12px}
+h1{font-size:29px;line-height:1.15;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.card{background:linear-gradient(180deg,rgba(20,31,51,.96),rgba(14,22,37,.98));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
+input{text-transform:uppercase}.btn{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:16px;background:linear-gradient(100deg,#4e9cff,#8268ff);color:white;font-weight:750;cursor:pointer}
+.btn:active{transform:scale(.99)}.hint{color:var(--muted);font-size:12px;margin-top:10px}
+.result{display:none}.result.show{display:block}.status{display:flex;align-items:center;gap:8px;color:#ffd27a;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#ffbd59}
+.resultbox{background:#0a1321;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:13px}.direction{font-size:27px;font-weight:850;margin:3px 0}.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:var(--muted);font-size:12px}
+.note{border-left:3px solid #e0a64c;padding:10px 12px;background:#211b12;border-radius:8px;color:#e9d5ad;font-size:13px;margin-top:14px}
+footer{text-align:center;color:#71829d;font-size:12px;margin-top:22px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">S</div><span>SMART AI</span></div>
+  <select class="lang" id="lang" aria-label="Language">
+    <option value="uk">🇺🇦 УКР</option><option value="ru">🇷🇺 РУС</option><option value="en">🇬🇧 ENG</option>
+  </select>
+</header>
+<main>
+  <h1 data-i="title">Аналіз ринку</h1>
+  <p class="sub" data-i="subtitle">Розумний помічник для аналізу валютних пар</p>
+  <section class="card">
+    <div class="grid">
+      <div class="field">
+        <label data-i="marketLabel" for="market">Тип ринку</label>
+        <select id="market"><option value="forex" data-i="forex">Forex</option><option value="otc">OTC</option></select>
+      </div>
+      <div class="field">
+        <label data-i="timeLabel" for="timeframe">Таймфрейм</label>
+        <select id="timeframe"><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option></select>
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label data-i="pairLabel" for="pair">Валютна пара</label>
+      <input id="pair" value="EUR/USD" placeholder="Наприклад, EUR/USD" autocomplete="off">
+    </div>
+    <button class="btn" id="analyze" data-i="analyze">Підготувати аналіз</button>
+    <div class="hint" data-i="hint">Поки це демонстраційна версія. Джерело котирувань ще не підключене.</div>
+  </section>
+  <section class="card result" id="result" aria-live="polite">
+    <div class="status"><span class="dot"></span><span data-i="notConnected">Дані ринку не підключені</span></div>
+    <div class="resultbox">
+      <span class="pill" id="pairOut">EUR/USD · M1</span>
+      <div class="direction" data-i="waiting">Очікує підключення даних</div>
+      <p class="muted" data-i="noSignal">SMART AI поки не видає UP/DOWN, щоб не вигадувати напрямок або відсоток.</p>
+    </div>
+    <div class="note" data-i="otcNote">Для точного аналізу OTC потрібні котирування саме Pocket Option. Звичайні Forex-дані можуть відрізнятися.</div>
+  </section>
+  <section class="card">
+    <strong data-i="roadmapTitle">Що буде далі</strong>
+    <p class="muted" style="margin-bottom:0" data-i="roadmap">Підключимо реальні дані, перевіримо їхню відповідність графіку, а потім додамо AI-аналіз тренду та індикаторів. Спочатку тестуватимемо без реальних угод.</p>
+  </section>
+</main>
+<footer>SMART AI · <span data-i="footer">Інструмент аналізу, не фінансова рекомендація</span></footer>
+</div>
+<script>
+const words={
+uk:{title:"Аналіз ринку",subtitle:"Розумний помічник для аналізу валютних пар",marketLabel:"Тип ринку",forex:"Forex",timeLabel:"Таймфрейм",pairLabel:"Валютна пара",analyze:"Підготувати аналіз",hint:"Поки це демонстраційна версія. Джерело котирувань ще не підключене.",notConnected:"Дані ринку не підключені",waiting:"Очікує підключення даних",noSignal:"SMART AI поки не видає UP/DOWN, щоб не вигадувати напрямок або відсоток.",otcNote:"Для точного аналізу OTC потрібні котирування саме Pocket Option. Звичайні Forex-дані можуть відрізнятися.",roadmapTitle:"Що буде далі",roadmap:"Підключимо реальні дані, перевіримо їхню відповідність графіку, а потім додамо AI-аналіз тренду та індикаторів. Спочатку тестуватимемо без реальних угод.",footer:"Інструмент аналізу, не фінансова рекомендація"},
+ru:{title:"Анализ рынка",subtitle:"Умный помощник для анализа валютных пар",marketLabel:"Тип рынка",forex:"Forex",timeLabel:"Таймфрейм",pairLabel:"Валютная пара",analyze:"Подготовить анализ",hint:"Пока это демонстрационная версия. Источник котировок ещё не подключён.",notConnected:"Данные рынка не подключены",waiting:"Ожидает подключения данных",noSignal:"SMART AI пока не выдаёт UP/DOWN, чтобы не выдумывать направление или процент.",otcNote:"Для точного анализа OTC нужны котировки именно Pocket Option. Обычные Forex-данные могут отличаться.",roadmapTitle:"Что будет дальше",roadmap:"Подключим реальные данные, проверим их соответствие графику, затем добавим AI-анализ тренда и индикаторов. Сначала будем тестировать без реальных сделок.",footer:"Инструмент анализа, не финансовая рекомендация"},
+en:{title:"Market analysis",subtitle:"A smart assistant for currency-pair analysis",marketLabel:"Market type",forex:"Forex",timeLabel:"Timeframe",pairLabel:"Currency pair",analyze:"Prepare analysis",hint:"This is a demo version. A quote data source is not connected yet.",notConnected:"Market data is not connected",waiting:"Waiting for data connection",noSignal:"SMART AI does not show UP/DOWN or a percentage yet, so it does not invent a direction or probability.",otcNote:"Accurate OTC analysis requires Pocket Option quotes specifically. Regular Forex data may differ.",roadmapTitle:"What's next",roadmap:"We will connect real data, verify that it matches the chart, then add AI analysis of trends and indicators. Testing will start without real trades.",footer:"Analysis tool, not a financial recommendation"}
+};
+const lang=document.getElementById('lang');
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(words[l][k])el.textContent=words[l][k]});}
+lang.addEventListener('change',e=>setLang(e.target.value));
+document.getElementById('analyze').addEventListener('click',()=>{
+ const p=document.getElementById('pair').value.trim().toUpperCase()||'—';
+ document.getElementById('pairOut').textContent=p+' · '+document.getElementById('timeframe').value+' · '+document.getElementById('market').value.toUpperCase();
+ document.getElementById('result').classList.add('show');
+});
+</script>
+</body></html>
