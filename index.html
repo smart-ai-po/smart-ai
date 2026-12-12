@@ -1,100 +1,584 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18">
-<title>SMART AI — Market Analyzer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART AI</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#eef4ff;--muted:#91a2bd;--blue:#65a8ff;--purple:#8a72ff;--amber:#ffc66d;--green:#55d6a0;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#20385e 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:20px 15px 38px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:.8px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#07101f;font-weight:950;font-size:21px}
-select,input,button{font:inherit}select,input{width:100%;background:#0a1322;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;outline:none}select:focus,input:focus{border-color:var(--blue)}.lang{width:auto;padding:9px 11px}
-h1{font-size:29px;line-height:1.15;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}.card{background:linear-gradient(180deg,rgba(20,31,51,.97),rgba(13,21,36,.98));border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 34px #0003}.card-title{font-weight:800;font-size:16px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}.search-wrap{margin-top:12px}.search-wrap label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-.primary{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:17px;background:linear-gradient(100deg,#4e9cff,#8268ff);color:white;font-weight:800;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.hint,.small{color:var(--muted);font-size:12px}.hint{margin-top:10px}
-.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:var(--muted);font-size:12px}.resultbox{background:#091321;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:13px}.statusline{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.waiting{font-size:22px;font-weight:850;margin:7px 0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{background:#101c2e;border:1px solid #263650;border-radius:12px;padding:12px}.metric b{display:block;font-size:16px;margin-top:3px;overflow-wrap:anywhere}.metric span{font-size:12px;color:var(--muted)}
-.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#211b12;border-radius:8px;color:#ead8b5;font-size:13px;margin-top:13px}.steps{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:flex-start;color:#d8e3f5;font-size:14px}.num{flex:0 0 24px;height:24px;border-radius:8px;background:#1c3150;color:#9fc8ff;display:grid;place-items:center;font-size:12px;font-weight:800}
-footer{text-align:center;color:#71829d;font-size:12px;margin-top:22px}.catalog-info{font-size:12px;color:var(--muted);margin:8px 0 0}.count{color:#9fc8ff;font-size:12px;margin-top:8px}.up{color:var(--green)!important}.down{color:var(--red)!important}
-@media(max-width:420px){h1{font-size:26px}.card{padding:15px}.grid{gap:9px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">S</div><span>SMART AI</span></div><select class="lang" id="lang"><option value="uk">🇺🇦 УКР</option><option value="ru">🇷🇺 РУС</option><option value="en">🇬🇧 ENG</option></select></header>
-<main>
-<h1 data-i="title">Аналіз ринку</h1><p class="sub" data-i="subtitle">Розумний помічник для аналізу активів Pocket Option</p>
-<section class="card">
-<div class="card-title" data-i="settings">Налаштування аналізу</div>
-<div class="grid">
-<div class="field"><label for="category" data-i="category">Категорія активу</label><select id="category"><option value="currency">Валютні пари</option><option value="commodity">Сировина</option><option value="stock">Акції</option><option value="crypto">Криптовалюти</option><option value="index">Індекси</option></select></div>
-<div class="field"><label for="market" data-i="market">Тип ринку</label><select id="market"><option value="forex">Forex</option><option value="otc">OTC</option></select></div>
-<div class="field"><label for="timeframe" data-i="time">Таймфрейм</label><select id="timeframe"><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option></select></div>
-<div class="field"><label for="asset" data-i="asset">Актив</label><select id="asset"></select></div>
-</div>
-<div class="search-wrap"><label for="search" data-i="search">Пошук активу</label><input id="search" placeholder="Наприклад, EUR/USD, Gold, Bitcoin" autocomplete="off"></div>
-<div class="count" id="count"></div>
-<button class="primary" id="analyze" data-i="analyze">Почати аналіз</button>
-<div class="hint" data-i="hint">Каталог є довідковим. Доступність активів змінюється на Pocket Option.</div>
-</section>
-<section class="card" id="result"><div class="result-head"><div class="card-title" data-i="result">Результат аналізу</div><span class="tag" id="assetOut">EUR/USD · M1 · FOREX</span></div>
-<div class="resultbox">
-<div class="statusline" id="statusLine"><span class="dot" id="statusDot"></span><span id="statusText" data-i="waitingData">Натисни «Почати аналіз», щоб завантажити свічки Forex</span></div>
-<div class="waiting" id="signalTitle" data-i="noSignalTitle">Сигнал поки недоступний</div>
-<div class="small" id="explanation" data-i="noSignal">Сайт перевірить останні закриті свічки та індикатори. Це не прогноз ШІ.</div>
-<div class="metrics">
-<div class="metric"><span data-i="direction">Напрямок</span><b id="directionValue">—</b></div>
-<div class="metric"><span data-i="rsi">RSI (14)</span><b id="rsiValue">—</b></div>
-<div class="metric"><span data-i="quotes">Остання ціна закриття</span><b id="priceValue">—</b></div>
-<div class="metric"><span data-i="candleTime">Час останньої свічки</span><b id="timeValue">—</b></div>
-</div>
-</div>
-<div class="notice" data-i="otcNote">Для точного OTC-аналізу потрібні котирування саме цього активу з Pocket Option. Forex-котирування не є їхньою заміною.</div>
-</section>
-<section class="card"><div class="card-title" data-i="next">Наступні етапи</div><div class="steps"><div class="step"><span class="num">1</span><span data-i="s1">Підключити джерело реальних котирувань.</span></div><div class="step"><span class="num">2</span><span data-i="s2">Звірити котирування з графіком Pocket Option.</span></div><div class="step"><span class="num">3</span><span data-i="s3">Додати індикатори та AI-аналіз.</span></div><div class="step"><span class="num">4</span><span data-i="s4">Перевірити точність на історії без реальних угод.</span></div></div></section>
-</main><footer>SMART AI · <span data-i="footer">Інструмент аналізу, не фінансова рекомендація</span></footer></div>
-<script>
-const catalog={
-currency:{forex:["EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CHF","USD/CAD","NZD/USD","EUR/GBP","EUR/JPY","EUR/CHF","EUR/AUD","EUR/CAD","EUR/NZD","GBP/JPY","GBP/CHF","GBP/AUD","GBP/CAD","AUD/JPY","AUD/CAD","AUD/CHF","CAD/JPY","CHF/JPY","NZD/JPY"],otc:["EUR/USD OTC","GBP/USD OTC","USD/JPY OTC","AUD/USD OTC","USD/CAD OTC","USD/CHF OTC","NZD/USD OTC","EUR/JPY OTC","EUR/GBP OTC","EUR/CHF OTC","EUR/NZD OTC","GBP/JPY OTC","AUD/JPY OTC","AUD/CAD OTC","AUD/CHF OTC","USD/CNH OTC","USD/INR OTC","USD/BRL OTC","USD/MXN OTC","USD/ARS OTC","USD/CLP OTC","USD/PHP OTC","USD/PKR OTC","USD/VND OTC","USD/RUB OTC","ZAR/USD OTC","UAH/USD OTC","KES/USD OTC","NGN/USD OTC","MAD/USD OTC","LBP/USD OTC","AED/CNY OTC"]},
-commodity:{forex:["Gold","Silver","Brent Oil","WTI Crude Oil","Natural Gas","Platinum spot","Palladium spot"],otc:["Gold OTC","Silver OTC","Brent Oil OTC","WTI Crude Oil OTC","Natural Gas OTC","Platinum spot OTC","Palladium spot OTC"]},
-stock:{forex:["Apple","Microsoft","Tesla","Amazon","Netflix","Alibaba","McDonald's","Intel","Cisco","NVIDIA","AMD","Facebook","Boeing","VISA","JPMorgan Chase"],otc:["Apple OTC","Microsoft OTC","Tesla OTC","Amazon OTC","Netflix OTC","Alibaba OTC","McDonald's OTC","Intel OTC","Cisco OTC","Advanced Micro Devices OTC","FACEBOOK INC OTC","Boeing Company OTC","VISA OTC","Coinbase Global OTC","Palantir Technologies OTC","GameStop Corp OTC","Pfizer Inc OTC","Johnson & Johnson OTC","ExxonMobil OTC","FedEx OTC","American Express OTC","Citigroup Inc OTC","Marathon Digital Holdings OTC","VIX OTC"]},
-crypto:{forex:["Bitcoin","Ethereum","Litecoin","Bitcoin/GBP","Bitcoin/JPY","BCH/EUR","BCH/GBP","BCH/JPY","Chainlink"],otc:["Bitcoin OTC","Ethereum OTC","Litecoin OTC","BNB OTC","Solana OTC","Cardano OTC","Dogecoin OTC","Polkadot OTC","Chainlink OTC","Avalanche OTC","Toncoin OTC","TRON OTC","Polygon OTC","Bitcoin ETF OTC"]},
-index:{forex:["US100","SP500","DJI30","JPN225","D30/EUR","E50/EUR","CAC 40","AUS 200"],otc:["US100 OTC","SP500 OTC","DJI30 OTC","JPN225 OTC","D30EUR OTC","E50EUR OTC","E35EUR OTC","100GBP OTC","F40EUR OTC","AUS 200 OTC"]}
-};
-const labels={
-uk:{title:"Аналіз ринку",subtitle:"Розумний помічник для аналізу активів Pocket Option",settings:"Налаштування аналізу",category:"Категорія активу",market:"Тип ринку",time:"Таймфрейм",asset:"Актив",search:"Пошук активу",analyze:"Почати аналіз",hint:"Каталог є довідковим. Доступність активів змінюється на Pocket Option.",result:"Результат аналізу",waitingData:"Натисни «Почати аналіз», щоб завантажити свічки Forex",noSignalTitle:"Сигнал поки недоступний",noSignal:"Сайт перевірить останні закриті свічки та індикатори. Це не прогноз ШІ.",direction:"Напрямок",rsi:"RSI (14)",quotes:"Остання ціна закриття",candleTime:"Час останньої свічки",next:"Наступні етапи",s1:"Підключити джерело реальних котирувань.",s2:"Звірити котирування з графіком Pocket Option.",s3:"Додати індикатори та AI-аналіз.",s4:"Перевірити точність на історії без реальних угод.",footer:"Інструмент аналізу, не фінансова рекомендація",currency:"Валютні пари",commodity:"Сировина",stock:"Акції",crypto:"Криптовалюти",index:"Індекси",none:"Нічого не знайдено",found:"Знайдено активів:",otcNote:"Для точного OTC-аналізу потрібні котирування саме цього активу з Pocket Option. Forex-котирування не є їхньою заміною.",loading:"Завантажуємо котирування…",error:"Не вдалося завантажити дані",stale:"Дані застарілі — ринок може бути закритий",neutral:"Чіткого напрямку немає",up:"Перевага вгору (UP)",down:"Перевага вниз (DOWN)",buy:"Умови індикаторів схиляються вгору",sell:"Умови індикаторів схиляються вниз",mixed:"Індикатори суперечать один одному",fresh:"Дані отримані",onlyForex:"Поки підключені лише валютні пари Forex.",onlyOtc:"OTC не підключений: потрібні дані саме Pocket Option.",few:"Недостатньо закритих свічок для розрахунку.",age:"Остання закрита свічка надто стара. Сигнал не показуємо.",source:"Джерело: biquote · технічний розрахунок, не AI."},
-ru:{title:"Анализ рынка",subtitle:"Умный помощник для анализа активов Pocket Option",settings:"Настройки анализа",category:"Категория актива",market:"Тип рынка",time:"Таймфрейм",asset:"Актив",search:"Поиск актива",analyze:"Начать анализ",hint:"Каталог справочный. Доступность активов на Pocket Option меняется.",result:"Результат анализа",waitingData:"Нажми «Начать анализ», чтобы загрузить свечи Forex",noSignalTitle:"Сигнал пока недоступен",noSignal:"Сайт проверит последние закрытые свечи и индикаторы. Это не прогноз ИИ.",direction:"Направление",rsi:"RSI (14)",quotes:"Последняя цена закрытия",candleTime:"Время последней свечи",next:"Следующие этапы",s1:"Подключить источник реальных котировок.",s2:"Сверить котировки с графиком Pocket Option.",s3:"Добавить индикаторы и AI-анализ.",s4:"Проверить точность на истории без реальных сделок.",footer:"Инструмент анализа, не финансовая рекомендация",currency:"Валютные пары",commodity:"Сырьё",stock:"Акции",crypto:"Криптовалюты",index:"Индексы",none:"Ничего не найдено",found:"Найдено активов:",otcNote:"Для точного OTC-анализа нужны котировки именно этого актива с Pocket Option. Forex-котировки не являются их заменой.",loading:"Загружаем котировки…",error:"Не удалось загрузить данные",stale:"Данные устарели — рынок может быть закрыт",neutral:"Чёткого направления нет",up:"Преимущество вверх (UP)",down:"Преимущество вниз (DOWN)",buy:"Условия индикаторов склоняются вверх",sell:"Условия индикаторов склоняются вниз",mixed:"Индикаторы противоречат друг другу",fresh:"Данные получены",onlyForex:"Пока подключены только валютные пары Forex.",onlyOtc:"OTC не подключён: нужны данные именно Pocket Option.",few:"Недостаточно закрытых свечей для расчёта.",age:"Последняя закрытая свеча слишком старая. Сигнал не показываем.",source:"Источник: biquote · технический расчёт, не AI."},
-en:{title:"Market analysis",subtitle:"A smart assistant for Pocket Option assets",settings:"Analysis settings",category:"Asset category",market:"Market type",time:"Timeframe",asset:"Asset",search:"Search assets",analyze:"Start analysis",hint:"This is a reference catalog. Pocket Option availability changes.",result:"Analysis result",waitingData:"Press “Start analysis” to load Forex candles",noSignalTitle:"Signal is not available yet",noSignal:"The site checks closed candles and indicators. This is not an AI prediction.",direction:"Direction",rsi:"RSI (14)",quotes:"Latest closing price",candleTime:"Latest candle time",next:"Next steps",s1:"Connect a real quote data source.",s2:"Compare quotes with the Pocket Option chart.",s3:"Add indicators and AI analysis.",s4:"Backtest accuracy without real trades.",footer:"Analysis tool, not a financial recommendation",currency:"Currency pairs",commodity:"Commodities",stock:"Stocks",crypto:"Cryptocurrencies",index:"Indices",none:"No assets found",found:"Assets found:",otcNote:"Accurate OTC analysis requires quotes for this exact asset from Pocket Option. Forex quotes are not a substitute.",loading:"Loading quotes…",error:"Could not load data",stale:"Data is stale — the market may be closed",neutral:"No clear direction",up:"Upside bias (UP)",down:"Downside bias (DOWN)",buy:"Indicator conditions lean upward",sell:"Indicator conditions lean downward",mixed:"Indicators are mixed",fresh:"Data received",onlyForex:"Only Forex currency pairs are connected for now.",onlyOtc:"OTC is not connected: Pocket Option-specific data is required.",few:"Not enough closed candles to calculate.",age:"The latest closed candle is too old. No signal is shown.",source:"Source: biquote · technical calculation, not AI."}
-};
-const $=id=>document.getElementById(id), category=$('category'),market=$('market'),asset=$('asset'),search=$('search'),lang=$('lang');
-const intervals={M1:'1m',M5:'5m',M15:'15m',M30:'30m',H1:'1h'};
-function updateAssets(){const cat=category.value,kind=market.value,q=search.value.trim().toLowerCase();const list=(catalog[cat][kind]||[]).filter(x=>x.toLowerCase().includes(q));asset.innerHTML='';list.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;asset.appendChild(o)});$('count').textContent=labels[lang.value].found+' '+list.length;if(!list.length){const o=document.createElement('option');o.textContent=labels[lang.value].none;o.value='';asset.appendChild(o)}}
-function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(labels[l][k])el.textContent=labels[l][k]});[...category.options].forEach(o=>o.textContent=labels[l][o.value]);updateAssets()}
-function resetResult(status,title,detail){$('statusText').textContent=status;$('signalTitle').textContent=title;$('explanation').textContent=detail;$('directionValue').textContent='—';$('directionValue').className='';$('rsiValue').textContent='—';$('priceValue').textContent='—';$('timeValue').textContent='—';$('statusDot').style.background='var(--amber)'}
-function calcRsi(closes,period=14){let gains=0,losses=0;for(let i=closes.length-period;i<closes.length;i++){const d=closes[i]-closes[i-1];if(d>0)gains+=d;else losses-=d}if(losses===0)return 100;const rs=(gains/period)/(losses/period);return 100-(100/(1+rs))}
-function average(a){return a.reduce((s,v)=>s+v,0)/a.length}
-function mapSymbol(name){const clean=name.replace(' OTC','').replace('/','').replace(/\s/g,'').toUpperCase();const known={EURUSD:'EURUSD',GBPUSD:'GBPUSD',USDJPY:'USDJPY',AUDUSD:'AUDUSD',USDCHF:'USDCHF',USDCAD:'USDCAD',NZDUSD:'NZDUSD',EURGBP:'EURGBP',EURJPY:'EURJPY',EURCHF:'EURCHF',EURAUD:'EURAUD',EURCAD:'EURCAD',EURNZD:'EURNZD',GBPJPY:'GBPJPY',GBPCHF:'GBPCHF',GBPAUD:'GBPAUD',GBPCAD:'GBPCAD',AUDJPY:'AUDJPY',AUDCAD:'AUDCAD',AUDCHF:'AUDCHF',CADJPY:'CADJPY',CHFJPY:'CHFJPY',NZDJPY:'NZDJPY'};return known[clean]||null}
-async function analyze(){const l=labels[lang.value],kind=market.value,cat=category.value,name=asset.value,tf=$('timeframe').value;$('assetOut').textContent=(name||'—')+' · '+tf+' · '+kind.toUpperCase();$('analyze').disabled=true;resetResult(l.loading,l.loading,'');$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
-try{
- if(kind==='otc'){resetResult(l.onlyOtc,l.noSignalTitle,l.otcNote);return}
- if(cat!=='currency'){resetResult(l.onlyForex,l.noSignalTitle,l.onlyForex);return}
- const symbol=mapSymbol(name);if(!symbol){resetResult(l.error,l.noSignalTitle,l.onlyForex);return}
- const interval=intervals[tf],url=`https://biquote.io/api/${symbol}/ohlc?interval=${interval}&limit=60`;
- const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
- const data=await response.json();if(!Array.isArray(data.bars))throw new Error('Invalid response');
- const bars=data.bars.filter(b=>!b.isOpen&&Number.isFinite(Number(b.close))).sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
- if(bars.length<20){resetResult(l.few,l.noSignalTitle,l.few);return}
- const last=bars[bars.length-1],ageMin=(Date.now()-new Date(last.openTime).getTime())/60000;
- const maxAge={M1:7,M5:17,M15:40,M30:70,H1:130}[tf];
- $('priceValue').textContent=Number(last.close).toFixed(symbol.endsWith('JPY')?3:5);
- $('timeValue').textContent=new Date(last.openTime).toLocaleString();
- const closes=bars.map(b=>Number(b.close)),sma5=average(closes.slice(-5)),sma10=average(closes.slice(-10)),rsi=calcRsi(closes);
- $('rsiValue').textContent=rsi.toFixed(1);
- if(!Number.isFinite(ageMin)||ageMin>maxAge){resetResult(l.stale,l.noSignalTitle,l.age);$('priceValue').textContent=Number(last.close).toFixed(symbol.endsWith('JPY')?3:5);$('timeValue').textContent=new Date(last.openTime).toLocaleString();$('rsiValue').textContent=rsi.toFixed(1);return}
- let direction='FLAT',title=l.neutral,explain=l.mixed;
- if(sma5>sma10&&rsi>=50&&rsi<70){direction='UP';title=l.up;explain=l.buy}
- else if(sma5<sma10&&rsi<=50&&rsi>30){direction='DOWN';title=l.down;explain=l.sell}
- $('statusText').textContent=l.fresh+' · '+symbol+' · '+data.interval;$('signalTitle').textContent=title;$('explanation').textContent=explain+' · '+l.source;
- $('directionValue').textContent=direction;$('directionValue').className=direction==='UP'?'up':direction==='DOWN'?'down':'';
- $('statusDot').style.background='var(--green)';
-}catch(err){console.error(err);resetResult(l.error,l.noSignalTitle,'Перевір інтернет-з’єднання або спробуй пізніше. '+String(err.message||''))}
-finally{$('analyze').disabled=false}
+:root{
+  --bg:#080d18;--panel:#111a2b;--panel2:#172238;
+  --line:#263550;--text:#eef3ff;--muted:#91a0b9;
+  --green:#36d69a;--red:#ff687c;--blue:#5795ff;--yellow:#f4c96b;
 }
-category.addEventListener('change',updateAssets);market.addEventListener('change',updateAssets);search.addEventListener('input',updateAssets);lang.addEventListener('change',e=>setLang(e.target.value));$('analyze').addEventListener('click',analyze);setLang('uk');
-</script></body></html>
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;padding:16px;
+}
+.container{max-width:900px;margin:auto}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:20px;flex-wrap:wrap
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--blue)}
+select,input,button{
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--line);border-radius:9px;
+  padding:12px;font-size:14px;outline:none
+}
+button{cursor:pointer;font-weight:bold}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:16px;margin-bottom:15px
+}
+h2{font-size:17px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 10px}
+.small{font-size:12px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field label{font-size:12px;color:var(--muted)}
+.controls{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+}
+.controls .wide{grid-column:1/-1}
+input,select{width:100%;min-width:0}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions button{flex:1}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tab{
+  padding:9px 13px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:8px;
+  color:var(--muted);cursor:pointer;font-size:13px
+}
+.tab.active{background:#1d3b69;color:white;border-color:var(--blue)}
+.resultbox{text-align:center}
+.signal{
+  font-size:34px;font-weight:800;margin:10px 0
+}
+.signal.up{color:var(--green)}
+.signal.down{color:var(--red)}
+.signal.flat{color:var(--yellow)}
+.metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:9px;margin-top:15px
+}
+.metric{
+  background:var(--panel2);border-radius:10px;padding:12px;
+  min-width:0
+}
+.metric .value{font-size:17px;font-weight:bold;margin-top:7px;overflow-wrap:anywhere}
+.chart-wrap{
+  background:#09111e;border:1px solid var(--line);
+  border-radius:12px;padding:10px;margin-top:15px
+}
+.chart-head{
+  display:flex;justify-content:space-between;
+  gap:8px;align-items:center;margin-bottom:8px;font-size:13px
+}
+#candleChart{display:block;width:100%;height:260px}
+.legend{font-size:12px;color:var(--muted);margin-top:7px}
+.green{color:var(--green)}.red{color:var(--red)}
+.status{
+  padding:11px;border-radius:9px;background:var(--panel2);
+  color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5
+}
+.notice{
+  border-left:3px solid var(--yellow);padding:10px;
+  color:var(--muted);font-size:12px;line-height:1.5
+}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(max-width:500px){
+  body{padding:10px}
+  .controls{grid-template-columns:1fr}
+  .controls .wide{grid-column:auto}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .logo{font-size:22px}
+  .signal{font-size:29px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">SMART <span>AI</span></div>
+  <select id="language" aria-label="Language">
+    <option value="uk">Українська</option>
+    <option value="ru">Русский</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<div class="panel">
+  <h2 data-i="settings">Налаштування аналізу</h2>
+
+  <div class="tabs" id="marketTabs">
+    <button class="tab active" data-market="forex">Forex</button>
+    <button class="tab" data-market="otc">OTC</button>
+  </div>
+
+  <div class="controls">
+    <div class="field">
+      <label data-i="category">Категорія</label>
+      <select id="category">
+        <option value="currencies">Валютні пари</option>
+        <option value="crypto">Криптовалюти</option>
+        <option value="commodities">Товари</option>
+        <option value="indices">Індекси</option>
+        <option value="stocks">Акції</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label data-i="asset">Актив</label>
+      <select id="asset"></select>
+    </div>
+
+    <div class="field">
+      <label data-i="timeframe">Таймфрейм</label>
+      <select id="timeframe">
+        <option value="1m">M1</option>
+        <option value="5m">M5</option>
+        <option value="15m">M15</option>
+        <option value="30m">M30</option>
+        <option value="1h">H1</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label data-i="search">Пошук активу</label>
+      <input id="search" type="text" placeholder="EUR/USD">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="analyze" data-i="analyze">Аналізувати</button>
+    <button id="refresh" data-i="refresh">Оновити</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 data-i="result">Результат аналізу</h2>
+  <div class="resultbox">
+    <div class="small" id="selectedName">EUR/USD</div>
+    <div class="signal flat" id="signal">—</div>
+    <div id="signalText" class="small">Натисни «Аналізувати»</div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="small" data-i="price">Ціна</div>
+      <div class="value" id="price">—</div>
+    </div>
+    <div class="metric">
+      <div class="small">RSI (14)</div>
+      <div class="value" id="rsi">—</div>
+    </div>
+    <div class="metric">
+      <div class="small">SMA 5</div>
+      <div class="value" id="sma5">—</div>
+    </div>
+    <div class="metric">
+      <div class="small">SMA 10</div>
+      <div class="value" id="sma10">—</div>
+    </div>
+    <div class="metric">
+      <div class="small" data-i="candles">Свічок</div>
+      <div class="value" id="candleCount">—</div>
+    </div>
+    <div class="metric">
+      <div class="small" data-i="lastUpdate">Останнє оновлення</div>
+      <div class="value" id="updated">—</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <strong data-i="chartTitle">Графік японських свічок</strong>
+      <span class="small" id="chartInfo">—</span>
+    </div>
+    <canvas id="candleChart" height="260"></canvas>
+    <div class="legend">
+      <span class="green">■</span> <span data-i="bullish">Зростання</span>
+      &nbsp;&nbsp;
+      <span class="red">■</span> <span data-i="bearish">Падіння</span>
+    </div>
+  </div>
+
+  <div class="status" id="status">Готовий до роботи.</div>
+</div>
+
+<div class="panel">
+  <h3 data-i="about">Про SMART AI</h3>
+  <div class="notice" data-i="disclaimer">
+    SMART AI використовує технічні індикатори для аналізу Forex.
+    Це не гарантія прибутку і не фінансова рекомендація.
+    OTC поки не підключений до джерела котирувань.
+  </div>
+</div>
+
+<footer>SMART AI · Technical analysis</footer>
+</div>
+
+<script>
+const translations={
+uk:{
+settings:"Налаштування аналізу",category:"Категорія",asset:"Актив",
+timeframe:"Таймфрейм",search:"Пошук активу",analyze:"Аналізувати",
+refresh:"Оновити",result:"Результат аналізу",price:"Ціна",
+candles:"Свічок",lastUpdate:"Останнє оновлення",
+chartTitle:"Графік японських свічок",bullish:"Зростання",
+bearish:"Падіння",about:"Про SMART AI",
+disclaimer:"SMART AI використовує технічні індикатори для аналізу Forex. Це не гарантія прибутку і не фінансова рекомендація. OTC поки не підключений до джерела котирувань.",
+waiting:"Завантаження даних...",noData:"Не вдалося отримати дані. Спробуй пізніше.",
+otc:"OTC поки не підключений. Для нього потрібне окреме джерело котирувань Pocket Option.",
+unsupported:"Для цього активу поки немає джерела даних. Наразі працюють лише підтримувані валютні пари Forex.",
+up:"Ймовірний висхідний рух",down:"Ймовірний низхідний рух",
+flat:"Немає чіткого сигналу",stale:"Дані застарілі. Ринок може бути закритий. Сигнал не формується.",
+ready:"Готовий до роботи.",chartEmpty:"Очікування даних свічок",
+chartSource:"Джерело: Forex",updated:"Оновлено",
+},
+ru:{
+settings:"Настройки анализа",category:"Категория",asset:"Актив",
+timeframe:"Таймфрейм",search:"Поиск актива",analyze:"Анализировать",
+refresh:"Обновить",result:"Результат анализа",price:"Цена",
+candles:"Свечей",lastUpdate:"Последнее обновление",
+chartTitle:"График японских свечей",bullish:"Рост",
+bearish:"Падение",about:"О SMART AI",
+disclaimer:"SMART AI использует технические индикаторы для анализа Forex. Это не гарантия прибыли и не финансовая рекомендация. OTC пока не подключён к источнику котировок.",
+waiting:"Загрузка данных...",noData:"Не удалось получить данные. Попробуй позже.",
+otc:"OTC пока не подключён. Для него нужен отдельный источник котировок Pocket Option.",
+unsupported:"Для этого актива пока нет источника данных. Сейчас работают только поддерживаемые валютные пары Forex.",
+up:"Вероятное восходящее движение",down:"Вероятное нисходящее движение",
+flat:"Нет чёткого сигнала",stale:"Данные устарели. Рынок может быть закрыт. Сигнал не формируется.",
+ready:"Готов к работе.",chartEmpty:"Ожидание данных свечей",
+chartSource:"Источник: Forex",updated:"Обновлено"
+},
+en:{
+settings:"Analysis settings",category:"Category",asset:"Asset",
+timeframe:"Timeframe",search:"Search asset",analyze:"Analyze",
+refresh:"Refresh",result:"Analysis result",price:"Price",
+candles:"Candles",lastUpdate:"Last update",
+chartTitle:"Japanese candlestick chart",bullish:"Bullish",
+bearish:"Bearish",about:"About SMART AI",
+disclaimer:"SMART AI uses technical indicators for Forex analysis. This is not a profit guarantee or financial advice. OTC is not connected to a quote source yet.",
+waiting:"Loading data...",noData:"Could not retrieve data. Try again later.",
+otc:"OTC is not connected yet. It requires a separate Pocket Option quote source.",
+unsupported:"No data source for this asset yet. Only supported Forex currency pairs currently work.",
+up:"Possible upward movement",down:"Possible downward movement",
+flat:"No clear signal",stale:"Data is stale. The market may be closed. No signal is generated.",
+ready:"Ready.",chartEmpty:"Waiting for candle data",
+chartSource:"Source: Forex",updated:"Updated"
+}
+};
+
+const catalog={
+currencies:[
+["EUR/USD","EURUSD"],["GBP/USD","GBPUSD"],["USD/JPY","USDJPY"],
+["AUD/USD","AUDUSD"],["USD/CHF","USDCHF"],["USD/CAD","USDCAD"],
+["NZD/USD","NZDUSD"],["EUR/GBP","EURGBP"],["EUR/JPY","EURJPY"],
+["EUR/CHF","EURCHF"],["EUR/AUD","EURAUD"],["EUR/CAD","EURCAD"],
+["EUR/NZD","EURNZD"],["GBP/JPY","GBPJPY"],["GBP/CHF","GBPCHF"],
+["GBP/AUD","GBPAUD"],["GBP/CAD","GBPCAD"],["AUD/JPY","AUDJPY"],
+["AUD/CAD","AUDCAD"],["AUD/CHF","AUDCHF"],["CAD/JPY","CADJPY"],
+["CHF/JPY","CHFJPY"],["NZD/JPY","NZDJPY"]
+],
+crypto:[["Bitcoin",""],["Ethereum",""],["Litecoin",""],["XRP",""]],
+commodities:[["Gold",""],["Silver",""],["Oil",""],["Natural Gas",""]],
+indices:[["S&P 500",""],["NASDAQ",""],["Dow Jones",""],["DAX",""]],
+stocks:[["Apple",""],["Tesla",""],["Amazon",""],["Google",""]]
+};
+
+const $=id=>document.getElementById(id);
+let language="uk",market="forex",lastBars=[];
+const intervalMap={"1m":"1m","5m":"5m","15m":"15m","30m":"30m","1h":"1h"};
+
+function tr(key){return translations[language][key]||key}
+
+function setLanguage(){
+ language=$("language").value;
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  el.textContent=tr(el.dataset.i);
+ });
+ $("status").textContent=tr("ready");
+ drawCandles(lastBars);
+}
+
+function fillAssets(){
+ const category=$("category").value;
+ const list=catalog[category]||[];
+ const search=$("search").value.trim().toLowerCase();
+ const filtered=list.filter(item=>item[0].toLowerCase().includes(search));
+ $("asset").innerHTML="";
+ filtered.forEach(item=>{
+  const option=document.createElement("option");
+  option.value=item[1]||item[0];
+  option.textContent=item[0];
+  $("asset").appendChild(option);
+ });
+ if(!filtered.length){
+  const option=document.createElement("option");
+  option.value="";
+  option.textContent="—";
+  $("asset").appendChild(option);
+ }
+ updateSelectedName();
+}
+
+function updateSelectedName(){
+ const option=$("asset").selectedOptions[0];
+ $("selectedName").textContent=option?option.textContent:"—";
+}
+
+function setMarket(value){
+ market=value;
+ document.querySelectorAll("#marketTabs .tab").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.market===value);
+ });
+ $("status").textContent=value==="otc"?tr("otc"):tr("ready");
+ resetResults();
+}
+
+function resetResults(){
+ $("signal").textContent="—";
+ $("signal").className="signal flat";
+ $("signalText").textContent="";
+ ["price","rsi","sma5","sma10","candleCount","updated"].forEach(id=>$(id).textContent="—");
+ lastBars=[];
+ drawCandles([]);
+}
+
+function normalizeBars(data){
+ let arr=Array.isArray(data)?data:
+  (data&&Array.isArray(data.data)?data.data:
+  (data&&Array.isArray(data.candles)?data.candles:[]));
+
+ return arr.map(c=>{
+  const time=Number(c.openTime??c.time??c.timestamp??c.t);
+  return {
+   time:time<100000000000?time*1000:time,
+   open:Number(c.open??c.o),
+   high:Number(c.high??c.h),
+   low:Number(c.low??c.l),
+   close:Number(c.close??c.c),
+   isOpen:c.isOpen===true||c.is_open===true
+  };
+ }).filter(c=>
+  Number.isFinite(c.time)&&
+  Number.isFinite(c.open)&&Number.isFinite(c.high)&&
+  Number.isFinite(c.low)&&Number.isFinite(c.close)
+ ).sort((a,b)=>a.time-b.time);
+}
+
+async function getBars(){
+ const symbol=$("asset").value;
+ const timeframe=$("timeframe").value;
+ if(market==="otc"){
+  $("status").textContent=tr("otc");
+  resetResults();
+  return;
+ }
+ if($("category").value!=="currencies"||!symbol){
+  $("status").textContent=tr("unsupported");
+  resetResults();
+  return;
+ }
+
+ $("status").textContent=tr("waiting");
+ $("analyze").disabled=true;
+ $("refresh").disabled=true;
+
+ try{
+  const url="https://biquote.io/api/"+encodeURIComponent(symbol)+
+   "/ohlc?interval="+encodeURIComponent(intervalMap[timeframe])+"&limit=60";
+
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const json=await response.json();
+  const all=normalizeBars(json);
+  const bars=all.filter(c=>!c.isOpen);
+  if(bars.length<20)throw new Error("Not enough closed candles");
+
+  lastBars=bars;
+  drawCandles(bars);
+  analyzeBars(bars);
+
+ }catch(error){
+  console.error(error);
+  $("status").textContent=tr("noData");
+  $("signal").textContent="—";
+  $("signal").className="signal flat";
+  $("signalText").textContent="";
+  ["price","rsi","sma5","sma10","candleCount","updated"].forEach(id=>$(id).textContent="—");
+  drawCandles([]);
+ }finally{
+  $("analyze").disabled=false;
+  $("refresh").disabled=false;
+ }
+}
+
+function average(values){
+ return values.reduce((sum,n)=>sum+n,0)/values.length;
+}
+
+function calculateRSI(closes,period=14){
+ let gains=0,losses=0;
+ for(let i=closes.length-period;i<closes.length;i++){
+  const change=closes[i]-closes[i-1];
+  if(change>0)gains+=change;
+  else losses-=change;
+ }
+ if(losses===0)return 100;
+ const rs=(gains/period)/(losses/period);
+ return 100-(100/(1+rs));
+}
+
+function analyzeBars(bars){
+ const closes=bars.map(b=>b.close);
+ const sma5=average(closes.slice(-5));
+ const sma10=average(closes.slice(-10));
+ const rsi=calculateRSI(closes);
+ const last=bars[bars.length-1];
+ const timeframe=$("timeframe").value;
+ const duration=({"1m":60000,"5m":300000,"15m":900000,"30m":1800000,"1h":3600000})[timeframe];
+ const age=Date.now()-(last.time+duration);
+ const stale=age>duration*3;
+
+ const digits=$("asset").value.endsWith("JPY")?3:5;
+ $("price").textContent=last.close.toFixed(digits);
+ $("rsi").textContent=rsi.toFixed(1);
+ $("sma5").textContent=sma5.toFixed(digits);
+ $("sma10").textContent=sma10.toFixed(digits);
+ $("candleCount").textContent=bars.length;
+ $("updated").textContent=new Date(last.time).toLocaleTimeString();
+
+ if(stale){
+  $("signal").textContent="—";
+  $("signal").className="signal flat";
+  $("signalText").textContent=tr("stale");
+  $("status").textContent=tr("stale");
+  return;
+ }
+
+ let direction="flat";
+ if(sma5>sma10&&rsi>=50&&rsi<=70)direction="up";
+ else if(sma5<sma10&&rsi>=30&&rsi<=50)direction="down";
+
+ const labels={up:"UP ↑",down:"DOWN ↓",flat:"NEUTRAL"};
+ $("signal").textContent=labels[direction];
+ $("signal").className="signal "+direction;
+ $("signalText").textContent=tr(direction);
+ $("status").textContent=tr("updated")+" · "+new Date().toLocaleTimeString();
+}
+
+function drawCandles(bars){
+ const canvas=$("candleChart");
+ const ctx=canvas.getContext("2d");
+ const width=canvas.clientWidth||320;
+ const height=260;
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(width*dpr);
+ canvas.height=Math.round(height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,width,height);
+ ctx.fillStyle="#09111e";
+ ctx.fillRect(0,0,width,height);
+
+ if(!bars||!bars.length){
+  ctx.fillStyle="#91a0b9";
+  ctx.font="13px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(tr("chartEmpty"),width/2,height/2);
+  $("chartInfo").textContent="—";
+  return;
+ }
+
+ const data=bars.slice(-50);
+ const highs=data.map(b=>b.high);
+ const lows=data.map(b=>b.low);
+ let max=Math.max(...highs),min=Math.min(...lows);
+ let range=max-min;
+ if(!range)range=max*0.001||0.001;
+ max+=range*.08;
+ min-=range*.08;
+ range=max-min;
+
+ const left=8,right=65,top=12,bottom=23;
+ const plotW=width-left-right;
+ const plotH=height-top-bottom;
+ const y=value=>top+(max-value)/range*plotH;
+
+ ctx.font="10px Arial";
+ ctx.textAlign="left";
+ ctx.strokeStyle="#1c2b42";
+ ctx.fillStyle="#91a0b9";
+ for(let i=0;i<=4;i++){
+  const yy=top+(plotH/4)*i;
+  const value=max-(range/4)*i;
+  ctx.beginPath();
+  ctx.moveTo(left,yy);
+  ctx.lineTo(width-right,yy);
+  ctx.stroke();
+  ctx.fillText(value.toFixed($("asset").value.endsWith("JPY")?3:5),width-right+5,yy+3);
+ }
+
+ const slot=plotW/data.length;
+ const bodyW=Math.max(2,Math.min(9,slot*.65));
+
+ data.forEach((c,i)=>{
+  const x=left+slot*i+slot/2;
+  const up=c.close>=c.open;
+  const color=up?"#36d69a":"#ff687c";
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(x,y(c.high));
+  ctx.lineTo(x,y(c.low));
+  ctx.stroke();
+
+  const topBody=Math.min(y(c.open),y(c.close));
+  const bodyH=Math.max(1,Math.abs(y(c.open)-y(c.close)));
+  ctx.fillRect(x-bodyW/2,topBody,bodyW,bodyH);
+ });
+
+ ctx.fillStyle="#91a0b9";
+ ctx.font="10px Arial";
+ ctx.textAlign="left";
+ ctx.fillText(new Date(data[0].time).toLocaleTimeString(),left,height-6);
+ ctx.textAlign="right";
+ ctx.fillText(new Date(data[data.length-1].time).toLocaleTimeString(),width-right,height-6);
+ $("chartInfo").textContent=data.length+" · "+tr("chartSource");
+}
+
+$("language").addEventListener("change",setLanguage);
+$("category").addEventListener("change",()=>{
+ $("search").value="";
+ fillAssets();
+ resetResults();
+});
+$("search").addEventListener("input",fillAssets);
+$("asset").addEventListener("change",()=>{
+ updateSelectedName();
+ resetResults();
+});
+$("timeframe").addEventListener("change",resetResults);
+$("analyze").addEventListener("click",getBars);
+$("refresh").addEventListener("click",getBars);
+document.querySelectorAll("#marketTabs .tab").forEach(btn=>{
+ btn.addEventListener("click",()=>setMarket(btn.dataset.market));
+});
+window.addEventListener("resize",()=>drawCandles(lastBars));
+
+fillAssets();
+setLanguage();
+drawCandles([]);
+</script>
+</body>
+</html>
