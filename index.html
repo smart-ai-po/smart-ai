@@ -115,7 +115,7 @@ footer{text-align:center;color:#71829b;font-size:10px;padding:12px}
     <div class="price" id="price">—</div>
     <div class="muted" id="change">—</div>
    </div>
-   <div class="muted" id="liveLabel">● LIVE</div>
+   <div class="muted" id="liveLabel">● ПІДКЛЮЧЕННЯ</div>
   </div>
   <div id="timeframes">
    <button class="active" data-time="1m">1m</button>
@@ -229,26 +229,34 @@ try{
  const saved=JSON.parse(localStorage.getItem("smartAIcoins")||"null");
  coins=Array.isArray(saved)&&saved.length===4?saved:defaultCoins.slice();
 }catch(e){coins=defaultCoins.slice()}
+
 const icons={BTC:"btc",ETH:"eth",SOL:"sol",BNB:"bnb",XRP:"xrp",DOGE:"doge",ADA:"ada",LINK:"link",LTC:"ltc",AVAX:"avax",TRX:"trx",DOT:"dot",BCH:"bch",ETC:"etc",ATOM:"atom",NEAR:"near",APT:"apt",SUI:"sui",TON:"ton",SHIB:"shib"};
+
 let mode="futures",symbol="BTCUSDT",interval="1m";
 let candles=[],tickers={},history=[],bookBids=[],bookAsks=[];
 let socket=null,token=0,mtf={},lastSignalMinute=-1;
+let reconnectTimer=null;
+let socketGeneration=0;
 
 function base(){return mode==="futures"?"https://fapi.binance.com":"https://api.binance.com"}
 function pathK(){return mode==="futures"?"/fapi/v1/klines":"/api/v3/klines"}
 function pathT(){return mode==="futures"?"/fapi/v1/ticker/24hr":"/api/v3/ticker/24hr"}
 function fmt(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:8})}
 function status(s){$("status").textContent=s}
+
 async function json(url){
  const r=await fetch(url,{cache:"no-store"});
  if(!r.ok)throw Error("Binance HTTP "+r.status);
  return r.json();
 }
+
 function iconUrl(c){
  return "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color/"+(icons[c]||"generic")+".png";
 }
 function saveCoins(){localStorage.setItem("smartAIcoins",JSON.stringify(coins))}
+
 function setMode(m){
+ if(mode===m)return;
  mode=m;
  $("futuresBtn").classList.toggle("active",m==="futures");
  $("spotBtn").classList.toggle("active",m==="spot");
@@ -260,13 +268,15 @@ $("spotBtn").onclick=()=>setMode("spot");
 
 async function loadTickers(){
  const data=await json(base()+pathT());
- tickers={};
- data.forEach(x=>tickers[x.symbol]=x);
+ const fresh={};
+ data.forEach(x=>fresh[x.symbol]=x);
+ tickers={...tickers,...fresh};
  renderCoins();
 }
+
 function renderCoins(){
  $("coins").innerHTML="";
- coins.forEach((c,i)=>{
+ coins.forEach(c=>{
   const d=tickers[c+"USDT"];
   const div=document.createElement("div");
   div.className="coin"+(symbol===c+"USDT"?" selected":"");
@@ -286,6 +296,7 @@ function renderCoins(){
   $("coins").appendChild(div);
  });
 }
+
 async function addCoin(){
  let c=$("search").value.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/USDT$/,"");
  if(!c){status("Введи назву монети.");return}
@@ -322,6 +333,7 @@ function ema(a,n){
  for(let i=1;i<a.length;i++)r.push(a[i]*k+r[i-1]*(1-k));
  return r;
 }
+
 function rsiCalc(a){
  if(a.length<15)return 50;
  let g=0,l=0;
@@ -332,6 +344,7 @@ function rsiCalc(a){
  if(l===0)return 100;
  return 100-100/(1+g/l);
 }
+
 function indicators(data){
  const c=data.map(x=>x.close);
  const e9=ema(c,9),e21=ema(c,21),e50=ema(c,50),e200=ema(c,200);
@@ -352,20 +365,28 @@ function indicators(data){
  if(rsi<50&&rsi>30)score--;
  return {e9:e9.at(-1),e21:e21.at(-1),e50:e50.at(-1),e200:e200.at(-1),rsi,macd:mac.at(-1)-sig.at(-1),score,volumeRatio,close:c.at(-1)};
 }
+
 function direction(x){
  if(x.score>=3)return "LONG";
  if(x.score<=-3)return "SHORT";
  return "WAIT";
 }
+
 async function fetchCandles(tf,limit=220){
  const u=base()+pathK()+"?symbol="+encodeURIComponent(symbol)+"&interval="+tf+"&limit="+limit;
  const d=await json(u);
  return d.map(x=>({time:x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]}));
 }
+
 async function loadAll(){
  const myToken=++token;
  closeSocket();
  status("Завантаження ринкових даних...");
+ $("liveLabel").textContent="● ПІДКЛЮЧЕННЯ";
+ $("liveLabel").className="yellow";
+ candles=[];
+ bookBids=[];bookAsks=[];
+ $("price").textContent="Завантаження...";
  try{
   await loadTickers();
   if(myToken!==token)return;
@@ -384,20 +405,26 @@ async function loadAll(){
   if(myToken!==token)return;
   connectSocket();
  }catch(e){
+  if(myToken!==token)return;
   status("Помилка: "+e.message+" · Перевір з'єднання.");
+  $("liveLabel").textContent="● НЕМАЄ ЗВ'ЯЗКУ";
  }
 }
+
 function updatePrice(){
  const ticker=tickers[symbol];
  const last=candles.at(-1);
  const price=ticker?Number(ticker.lastPrice):(last?last.close:0);
  $("price").textContent=price?fmt(price)+" USDT":"—";
- $("change").textContent=ticker?"Зміна за 24 години: "+Number(ticker.priceChangePercent).toFixed(2)+"%":"";
+ $("change").textContent=ticker&&ticker.priceChangePercent!==undefined?
+  "Зміна за 24 години: "+Number(ticker.priceChangePercent).toFixed(2)+"%":"";
 }
+
 function updateAnalysis(){
  if(candles.length<200||!mtf.a)return;
  showAnalysis(indicators(candles),mtf.a,mtf.b,mtf.c);
 }
+
 function showAnalysis(x,a,b,c){
  $("rsi").textContent=x.rsi.toFixed(1);
  $("macd").textContent=x.macd.toFixed(6);
@@ -449,8 +476,9 @@ function showAnalysis(x,a,b,c){
  }
  $("history").innerHTML=history.map(v=>"<div>"+v+"</div>").join("");
 }
+
 function drawChart(){
- const canvas=$("chart"),w=canvas.clientWidth||300,h=canvas.clientHeight||210,dpr=devicePixelRatio||1;
+ const canvas=$("chart"),w=canvas.clientWidth||300,h=canvas.clientHeight||210,dpr=window.devicePixelRatio||1;
  canvas.width=w*dpr;canvas.height=h*dpr;
  const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.clearRect(0,0,w,h);
@@ -467,63 +495,187 @@ function drawChart(){
  const step=w/candles.length,cw=Math.max(2,step*.65);
  candles.forEach((c,i)=>{
   const x=i*step+step/2,green=c.close>=c.open;
-  ctx.strokeStyle=green?"#35dda0":"#ff6879";ctx.fillStyle=ctx.strokeStyle;
+  ctx.strokeStyle=green?"#35dda0":"#ff6879";
+  ctx.fillStyle=ctx.strokeStyle;
   ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
   ctx.fillRect(x-cw/2,y(Math.max(c.open,c.close)),cw,Math.max(1,Math.abs(y(c.open)-y(c.close))));
  });
  const closes=candles.map(c=>c.close);
  [ema(closes,9),ema(closes,21)].forEach((arr,j)=>{
-  ctx.strokeStyle=j===0?"#ffd16c":"#56aaff";ctx.lineWidth=1.3;ctx.beginPath();
+  ctx.strokeStyle=j===0?"#ffd16c":"#56aaff";
+  ctx.lineWidth=1.3;ctx.beginPath();
   arr.forEach((v,i)=>{const x=i*step+step/2;if(i===0)ctx.moveTo(x,y(v));else ctx.lineTo(x,y(v))});
   ctx.stroke();
  });
 }
 
 function closeSocket(){
- if(socket){socket.onclose=null;socket.close();socket=null}
+ socketGeneration++;
+ if(reconnectTimer){
+  clearTimeout(reconnectTimer);
+  reconnectTimer=null;
+ }
+ if(socket){
+  const old=socket;
+  socket=null;
+  old.onopen=null;
+  old.onmessage=null;
+  old.onerror=null;
+  old.onclose=null;
+  try{old.close()}catch(e){}
+ }
 }
+
 function connectSocket(){
  closeSocket();
- const s=symbol.toLowerCase();
- const stream=s+"@ticker/"+s+"@kline_"+interval+"/"+s+"@depth20@100ms";
- const host=mode==="futures"?"wss://fstream.binance.com/stream?streams=":"wss://stream.binance.com:9443/stream?streams=";
+ const myGeneration=socketGeneration;
+ const currentSymbol=symbol;
+ const currentInterval=interval;
+ const currentMode=mode;
+ const s=currentSymbol.toLowerCase();
+
+ const streams=[
+  s+"@trade",
+  s+"@kline_"+currentInterval,
+  s+"@ticker",
+  s+"@depth20@100ms"
+ ].join("/");
+
+ const host=currentMode==="futures"
+  ?"wss://fstream.binance.com/stream?streams="
+  :"wss://stream.binance.com:9443/stream?streams=";
+
+ let ws;
  try{
-  const ws=new WebSocket(host+stream);
+  ws=new WebSocket(host+streams);
   socket=ws;
-  ws.onopen=()=>{if(socket===ws)status("WebSocket активний · дані Binance надходять")};
-  ws.onmessage=e=>{
-   if(socket!==ws)return;
-   try{
-    const packet=JSON.parse(e.data),d=packet.data;
-    if(!d)return;
-    if(d.e==="24hrTicker"){
-     tickers[symbol]={...(tickers[symbol]||{}),lastPrice:d.c,priceChangePercent:d.P};
-     updatePrice();renderCoins();
+ }catch(e){
+  status("Не вдалося підключитися до Binance.");
+  return;
+ }
+
+ ws.onopen=()=>{
+  if(socket!==ws||myGeneration!==socketGeneration)return;
+  status("LIVE · Ціна та свічки оновлюються");
+  $("liveLabel").textContent="● LIVE";
+  $("liveLabel").className="green";
+ };
+
+ ws.onmessage=e=>{
+  if(socket!==ws||myGeneration!==socketGeneration)return;
+  if(symbol!==currentSymbol||interval!==currentInterval||mode!==currentMode)return;
+
+  try{
+   const packet=JSON.parse(e.data);
+   const d=packet.data;
+   if(!d)return;
+
+   // Потік реальних угод: оновлюємо ціну від кожної угоди
+   if(d.e==="trade"){
+    const price=Number(d.p);
+    const last=candles.at(-1);
+
+    tickers[currentSymbol]={
+     ...(tickers[currentSymbol]||{}),
+     lastPrice:String(price)
+    };
+
+    $("price").textContent=fmt(price)+" USDT";
+
+    // Якщо угода належить поточній свічці — оновлюємо її
+    if(last){
+     const tradeTime=Number(d.T);
+     const candleStart=last.time;
+     const candleDuration={
+      "1m":60000,"5m":300000,"15m":900000,
+      "30m":1800000,"1h":3600000,"4h":14400000
+     }[currentInterval]||60000;
+
+     if(tradeTime>=candleStart&&tradeTime<candleStart+candleDuration){
+      last.close=price;
+      last.high=Math.max(last.high,price);
+      last.low=Math.min(last.low,price);
+      drawChart();
+     }
     }
-    if(d.e==="kline"){
-     const k=d.k;
-     const candle={time:k.t,open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v};
-     const idx=candles.findIndex(x=>x.time===candle.time);
-     if(idx>=0)candles[idx]=candle;
-     else{candles.push(candle);if(candles.length>220)candles.shift()}
-     updatePrice();drawChart();updateAnalysis();
+   }
+
+   // Потік свічок: оновлюємо OHLC і обсяг
+   if(d.e==="kline"){
+    const k=d.k;
+    const candle={
+     time:Number(k.t),
+     open:Number(k.o),
+     high:Number(k.h),
+     low:Number(k.l),
+     close:Number(k.c),
+     volume:Number(k.v)
+    };
+
+    const idx=candles.findIndex(x=>x.time===candle.time);
+    if(idx>=0){
+     candles[idx]=candle;
+    }else{
+     candles.push(candle);
+     candles.sort((a,b)=>a.time-b.time);
+     if(candles.length>220)candles.shift();
     }
-    if(d.e==="depthUpdate"){
-     bookBids=d.b||[];bookAsks=d.a||[];renderBook();
-    }
-    if(d.lastUpdateId!==undefined&&d.bids){
-     bookBids=d.bids;bookAsks=d.asks;renderBook();
-    }
-   }catch(err){}
-  };
-  ws.onerror=()=>{if(socket===ws)status("Проблема WebSocket · перепідключення...")};
-  ws.onclose=()=>{
-   if(socket!==ws)return;
-   status("З'єднання перервано · перепідключення...");
-   setTimeout(()=>{if(socket===ws&&ws.readyState===WebSocket.CLOSED)connectSocket()},4000);
-  };
- }catch(e){status("WebSocket недоступний: "+e.message)}
+
+    $("price").textContent=fmt(candle.close)+" USDT";
+    drawChart();
+    updateAnalysis();
+   }
+
+   // Дані тикера
+   if(d.e==="24hrTicker"){
+    tickers[currentSymbol]={
+     ...(tickers[currentSymbol]||{}),
+     lastPrice:d.c,
+     priceChangePercent:d.P
+    };
+    updatePrice();
+    renderCoins();
+   }
+
+   // Оновлення стакана
+   if(d.e==="depthUpdate"){
+    bookBids=d.b||[];
+    bookAsks=d.a||[];
+    renderBook();
+   }
+
+   if(d.lastUpdateId!==undefined&&d.bids){
+    bookBids=d.bids;
+    bookAsks=d.asks;
+    renderBook();
+   }
+
+  }catch(err){
+   console.log("Помилка обробки даних:",err);
+  }
+ };
+
+ ws.onerror=()=>{
+  if(socket!==ws)return;
+  status("Проблема з'єднання · відновлюємо...");
+  $("liveLabel").textContent="● ПЕРЕПІДКЛЮЧЕННЯ";
+  $("liveLabel").className="yellow";
+ };
+
+ ws.onclose=()=>{
+  if(socket!==ws||myGeneration!==socketGeneration)return;
+  socket=null;
+  $("liveLabel").textContent="● ПЕРЕПІДКЛЮЧЕННЯ";
+  $("liveLabel").className="yellow";
+  status("Зв'язок перервано · автоматичне відновлення...");
+  reconnectTimer=setTimeout(()=>{
+   if(symbol===currentSymbol&&interval===currentInterval&&mode===currentMode){
+    connectSocket();
+   }
+  },3000);
+ };
 }
+
 async function loadBook(){
  try{
   const url=base()+(mode==="futures"?"/fapi/v1/depth":"/api/v3/depth")+"?symbol="+symbol+"&limit=20";
@@ -533,6 +685,7 @@ async function loadBook(){
   $("bookStatus").textContent="Не вдалося завантажити стакан: "+e.message;
  }
 }
+
 function renderBook(){
  if(!bookBids.length||!bookAsks.length)return;
  const bids=bookBids.slice(0,8).map(x=>[+x[0],+x[1]]);
@@ -558,13 +711,26 @@ function renderBook(){
  $("bookSummary").innerHTML="<b>Покупці:</b> "+bidPct.toFixed(1)+"% · <b>Продавці:</b> "+(100-bidPct).toFixed(1)+"%<br>"+result;
  $("bookStatus").textContent="Стакан "+symbol+" · оновлюється наживо";
 }
+
 $("refresh").onclick=loadAll;
 $("language").onchange=e=>{document.documentElement.lang=e.target.value};
 window.addEventListener("resize",drawChart);
+
 loadAll();
-setInterval(()=>{loadTickers().catch(()=>{})},30000);
-setInterval(()=>{if(!socket||socket.readyState===WebSocket.CLOSED)connectSocket()},10000);
-setInterval(()=>{loadBook()},30000);
+
+setInterval(()=>{
+ if(!socket){
+  connectSocket();
+ }
+},10000);
+
+setInterval(()=>{
+ loadTickers().catch(()=>{});
+},30000);
+
+setInterval(()=>{
+ loadBook();
+},30000);
 </script>
 </body>
 </html>
