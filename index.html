@@ -1,148 +1,60 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18">
 <title>SMART AI — Market Analyzer</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0b1423;--line:#263650;--text:#eef4ff;--muted:#91a2bd;--blue:#65a8ff;--purple:#8a72ff;--green:#32d296;--amber:#ffc66d}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#20385e 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:20px 15px 38px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:.8px}
-.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#07101f;font-weight:950;font-size:21px}
-select,input,button{font:inherit}
-select,input{width:100%;background:#0a1322;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;outline:none}
-select:focus,input:focus{border-color:var(--blue)}
-.lang{width:auto;padding:9px 11px}
-h1{font-size:29px;line-height:1.15;margin:0 0 7px}
-.sub{color:var(--muted);margin:0 0 20px}
-.card{background:linear-gradient(180deg,rgba(20,31,51,.97),rgba(13,21,36,.98));border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 34px #0003}
-.card-title{font-weight:800;font-size:16px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
-.pair-wrap{margin-top:14px}
-.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.quick button{border:1px solid var(--line);background:#0b1423;color:#cbd8ed;border-radius:9px;padding:6px 10px;font-size:12px}
-.primary{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:17px;background:linear-gradient(100deg,#4e9cff,#8268ff);color:white;font-weight:800;cursor:pointer}
-.primary:active{transform:scale(.99)}
-.hint,.small{color:var(--muted);font-size:12px}
-.hint{margin-top:10px}
-.statusline{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:13px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px #ffc66d88}
-.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:var(--muted);font-size:12px}
-.resultbox{background:#091321;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:13px}
-.waiting{font-size:22px;font-weight:850;margin:7px 0}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.metric{background:#101c2e;border:1px solid #263650;border-radius:12px;padding:12px}
-.metric b{display:block;font-size:17px;margin-top:3px}
-.metric span{font-size:12px;color:var(--muted)}
-.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#211b12;border-radius:8px;color:#ead8b5;font-size:13px;margin-top:13px}
-.steps{display:grid;gap:10px}
-.step{display:flex;gap:10px;align-items:flex-start;color:#d8e3f5;font-size:14px}
-.num{flex:0 0 24px;height:24px;border-radius:8px;background:#1c3150;color:#9fc8ff;display:grid;place-items:center;font-size:12px;font-weight:800}
-footer{text-align:center;color:#71829d;font-size:12px;margin-top:22px}
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#eef4ff;--muted:#91a2bd;--blue:#65a8ff;--purple:#8a72ff;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#20385e 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 15px 38px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:.8px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#07101f;font-weight:950;font-size:21px}
+select,input,button{font:inherit}select,input{width:100%;background:#0a1322;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;outline:none}select:focus,input:focus{border-color:var(--blue)}.lang{width:auto;padding:9px 11px}
+h1{font-size:29px;line-height:1.15;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}.card{background:linear-gradient(180deg,rgba(20,31,51,.97),rgba(13,21,36,.98));border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 34px #0003}.card-title{font-weight:800;font-size:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}.pair-wrap{margin-top:14px}.search-wrap{margin-top:12px}.search-wrap label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+.primary{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:17px;background:linear-gradient(100deg,#4e9cff,#8268ff);color:white;font-weight:800;cursor:pointer}.hint,.small{color:var(--muted);font-size:12px}.hint{margin-top:10px}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:var(--muted);font-size:12px}.resultbox{background:#091321;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:13px}.statusline{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.waiting{font-size:22px;font-weight:850;margin:7px 0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{background:#101c2e;border:1px solid #263650;border-radius:12px;padding:12px}.metric b{display:block;font-size:17px;margin-top:3px}.metric span{font-size:12px;color:var(--muted)}
+.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#211b12;border-radius:8px;color:#ead8b5;font-size:13px;margin-top:13px}.steps{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:flex-start;color:#d8e3f5;font-size:14px}.num{flex:0 0 24px;height:24px;border-radius:8px;background:#1c3150;color:#9fc8ff;display:grid;place-items:center;font-size:12px;font-weight:800}
+footer{text-align:center;color:#71829d;font-size:12px;margin-top:22px}.catalog-info{font-size:12px;color:var(--muted);margin:8px 0 0}.count{color:#9fc8ff;font-size:12px;margin-top:8px}
 @media(max-width:420px){h1{font-size:26px}.card{padding:15px}.grid{gap:9px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><div class="logo">S</div><span>SMART AI</span></div>
-  <select class="lang" id="lang" aria-label="Language">
-    <option value="uk">🇺🇦 УКР</option><option value="ru">🇷🇺 РУС</option><option value="en">🇬🇧 ENG</option>
-  </select>
-</header>
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">S</div><span>SMART AI</span></div><select class="lang" id="lang"><option value="uk">🇺🇦 УКР</option><option value="ru">🇷🇺 РУС</option><option value="en">🇬🇧 ENG</option></select></header>
 <main>
-  <h1 data-i="title">Аналіз ринку</h1>
-  <p class="sub" data-i="subtitle">Розумний помічник для аналізу валютних пар</p>
-
-  <section class="card">
-    <div class="card-title" data-i="settings">Налаштування аналізу</div>
-    <div class="grid">
-      <div class="field">
-        <label data-i="marketLabel" for="market">Тип ринку</label>
-        <select id="market"><option value="forex">Forex</option><option value="otc">OTC</option></select>
-      </div>
-      <div class="field">
-        <label data-i="timeLabel" for="timeframe">Таймфрейм</label>
-        <select id="timeframe"><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option></select>
-      </div>
-    </div>
-    <div class="field pair-wrap">
-      <label data-i="pairLabel" for="pair">Валютна пара</label>
-      <input id="pair" value="EUR/USD" placeholder="Наприклад, EUR/USD" autocomplete="off" maxlength="15">
-      <div class="quick">
-        <button type="button" data-pair="EUR/USD">EUR/USD</button>
-        <button type="button" data-pair="GBP/USD">GBP/USD</button>
-        <button type="button" data-pair="USD/JPY">USD/JPY</button>
-        <button type="button" data-pair="AUD/USD">AUD/USD</button>
-      </div>
-    </div>
-    <button class="primary" id="analyze" data-i="analyze">Почати аналіз</button>
-    <div class="hint" data-i="hint">Демонстраційний режим: джерело ринкових котирувань ще не підключене.</div>
-  </section>
-
-  <section class="card" id="result" aria-live="polite">
-    <div class="result-head">
-      <div class="card-title" data-i="resultTitle">Результат аналізу</div>
-      <span class="tag" id="pairOut">EUR/USD · M1 · FOREX</span>
-    </div>
-    <div class="resultbox">
-      <div class="statusline"><span class="dot"></span><span data-i="notConnected">Очікуємо підключення ринкових даних</span></div>
-      <div class="waiting" data-i="waiting">Сигнал поки недоступний</div>
-      <div class="small" data-i="noSignal">SMART AI не показує UP/DOWN або відсоток без реальних даних, щоб не вводити в оману.</div>
-      <div class="metrics">
-        <div class="metric"><span data-i="direction">Напрямок</span><b>—</b></div>
-        <div class="metric"><span data-i="confidence">Впевненість AI</span><b>—</b></div>
-        <div class="metric"><span data-i="marketData">Ринкові дані</span><b data-i="offline">Не підключені</b></div>
-        <div class="metric"><span data-i="model">AI-модель</span><b data-i="notReady">Не активна</b></div>
-      </div>
-    </div>
-    <div class="notice" data-i="otcNote">Для аналізу OTC потрібні відповідні котирування Pocket Option. Звичайні Forex-дані можуть відрізнятися.</div>
-  </section>
-
-  <section class="card">
-    <div class="card-title" data-i="roadmapTitle">Наступні етапи</div>
-    <div class="steps">
-      <div class="step"><span class="num">1</span><span data-i="step1">Підключити надійне джерело котирувань Forex.</span></div>
-      <div class="step"><span class="num">2</span><span data-i="step2">Перевірити, чи збігаються дані з графіком платформи.</span></div>
-      <div class="step"><span class="num">3</span><span data-i="step3">Додати розрахунок індикаторів та AI-аналіз.</span></div>
-      <div class="step"><span class="num">4</span><span data-i="step4">Перевірити сигнали на історії без реальних угод.</span></div>
-    </div>
-  </section>
-</main>
-<footer>SMART AI · <span data-i="footer">Інструмент аналізу, не фінансова рекомендація</span></footer>
+<h1 data-i="title">Аналіз ринку</h1><p class="sub" data-i="subtitle">Розумний помічник для аналізу активів Pocket Option</p>
+<section class="card">
+<div class="card-title" data-i="settings">Налаштування аналізу</div>
+<div class="grid">
+<div class="field"><label for="category" data-i="category">Категорія активу</label><select id="category"><option value="currency">Валютні пари</option><option value="commodity">Сировина</option><option value="stock">Акції</option><option value="crypto">Криптовалюти</option><option value="index">Індекси</option></select></div>
+<div class="field"><label for="market" data-i="market">Тип ринку</label><select id="market"><option value="forex">Forex</option><option value="otc">OTC</option></select></div>
+<div class="field"><label for="timeframe" data-i="time">Таймфрейм</label><select id="timeframe"><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option></select></div>
+<div class="field"><label for="asset" data-i="asset">Актив</label><select id="asset"></select></div>
 </div>
+<div class="search-wrap"><label for="search" data-i="search">Пошук активу</label><input id="search" placeholder="Наприклад, EUR/USD, Gold, Bitcoin" autocomplete="off"></div>
+<div class="count" id="count"></div>
+<button class="primary" id="analyze" data-i="analyze">Почати аналіз</button>
+<div class="hint" data-i="hint">Каталог є довідковим. Доступність активів змінюється на Pocket Option.</div>
+</section>
+<section class="card" id="result"><div class="result-head"><div class="card-title" data-i="result">Результат аналізу</div><span class="tag" id="assetOut">EUR/USD · M1 · FOREX</span></div>
+<div class="resultbox"><div class="statusline"><span class="dot"></span><span data-i="waitingData">Очікуємо підключення ринкових даних</span></div><div class="waiting" data-i="noSignalTitle">Сигнал поки недоступний</div><div class="small" data-i="noSignal">SMART AI не показує UP/DOWN або відсоток без реальних даних.</div>
+<div class="metrics"><div class="metric"><span data-i="direction">Напрямок</span><b>—</b></div><div class="metric"><span data-i="confidence">Впевненість AI</span><b>—</b></div><div class="metric"><span data-i="quotes">Котирування</span><b data-i="offline">Не підключені</b></div><div class="metric"><span data-i="model">AI-модель</span><b data-i="inactive">Не активна</b></div></div></div>
+<div class="notice" data-i="otcNote">Для точного OTC-аналізу потрібні котирування саме цього активу з Pocket Option. Forex-котирування не є їхньою заміною.</div></section>
+<section class="card"><div class="card-title" data-i="next">Наступні етапи</div><div class="steps"><div class="step"><span class="num">1</span><span data-i="s1">Підключити джерело реальних котирувань.</span></div><div class="step"><span class="num">2</span><span data-i="s2">Звірити котирування з графіком Pocket Option.</span></div><div class="step"><span class="num">3</span><span data-i="s3">Додати індикатори та AI-аналіз.</span></div><div class="step"><span class="num">4</span><span data-i="s4">Перевірити точність на історії без реальних угод.</span></div></div></section>
+</main><footer>SMART AI · <span data-i="footer">Інструмент аналізу, не фінансова рекомендація</span></footer></div>
 <script>
-const words={
-uk:{title:"Аналіз ринку",subtitle:"Розумний помічник для аналізу валютних пар",settings:"Налаштування аналізу",marketLabel:"Тип ринку",timeLabel:"Таймфрейм",pairLabel:"Валютна пара",analyze:"Почати аналіз",hint:"Демонстраційний режим: джерело ринкових котирувань ще не підключене.",resultTitle:"Результат аналізу",notConnected:"Очікуємо підключення ринкових даних",waiting:"Сигнал поки недоступний",noSignal:"SMART AI не показує UP/DOWN або відсоток без реальних даних, щоб не вводити в оману.",direction:"Напрямок",confidence:"Впевненість AI",marketData:"Ринкові дані",offline:"Не підключені",model:"AI-модель",notReady:"Не активна",otcNote:"Для аналізу OTC потрібні відповідні котирування Pocket Option. Звичайні Forex-дані можуть відрізнятися.",roadmapTitle:"Наступні етапи",step1:"Підключити надійне джерело котирувань Forex.",step2:"Перевірити, чи збігаються дані з графіком платформи.",step3:"Додати розрахунок індикаторів та AI-аналіз.",step4:"Перевірити сигнали на історії без реальних угод.",footer:"Інструмент аналізу, не фінансова рекомендація",marketForex:"FOREX",marketOtc:"OTC"},
-ru:{title:"Анализ рынка",subtitle:"Умный помощник для анализа валютных пар",settings:"Настройки анализа",marketLabel:"Тип рынка",timeLabel:"Таймфрейм",pairLabel:"Валютная пара",analyze:"Начать анализ",hint:"Демонстрационный режим: источник рыночных котировок ещё не подключён.",resultTitle:"Результат анализа",notConnected:"Ожидаем подключения рыночных данных",waiting:"Сигнал пока недоступен",noSignal:"SMART AI не показывает UP/DOWN или процент без реальных данных, чтобы не вводить в заблуждение.",direction:"Направление",confidence:"Уверенность AI",marketData:"Рыночные данные",offline:"Не подключены",model:"AI-модель",notReady:"Не активна",otcNote:"Для анализа OTC нужны соответствующие котировки Pocket Option. Обычные Forex-данные могут отличаться.",roadmapTitle:"Следующие этапы",step1:"Подключить надёжный источник котировок Forex.",step2:"Проверить совпадение данных с графиком платформы.",step3:"Добавить расчёт индикаторов и AI-анализ.",step4:"Проверить сигналы на истории без реальных сделок.",footer:"Инструмент анализа, не финансовая рекомендация",marketForex:"FOREX",marketOtc:"OTC"},
-en:{title:"Market analysis",subtitle:"A smart assistant for currency-pair analysis",settings:"Analysis settings",marketLabel:"Market type",timeLabel:"Timeframe",pairLabel:"Currency pair",analyze:"Start analysis",hint:"Demo mode: a market quote source is not connected yet.",resultTitle:"Analysis result",notConnected:"Waiting for market data connection",waiting:"Signal is not available yet",noSignal:"SMART AI does not show UP/DOWN or a percentage without real data, to avoid misleading results.",direction:"Direction",confidence:"AI confidence",marketData:"Market data",offline:"Not connected",model:"AI model",notReady:"Inactive",otcNote:"OTC analysis requires matching Pocket Option quotes. Regular Forex data may differ.",roadmapTitle:"Next steps",step1:"Connect a reliable Forex quote source.",step2:"Check whether the data matches the platform chart.",step3:"Add indicator calculations and AI analysis.",step4:"Backtest signals without real trades.",footer:"Analysis tool, not a financial recommendation",marketForex:"FOREX",marketOtc:"OTC"}
+const catalog={
+currency:{forex:["EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CHF","USD/CAD","NZD/USD","EUR/GBP","EUR/JPY","EUR/CHF","EUR/AUD","EUR/CAD","EUR/NZD","GBP/JPY","GBP/CHF","GBP/AUD","GBP/CAD","AUD/JPY","AUD/CAD","AUD/CHF","CAD/JPY","CHF/JPY","NZD/JPY"],otc:["EUR/USD OTC","GBP/USD OTC","USD/JPY OTC","AUD/USD OTC","USD/CAD OTC","USD/CHF OTC","NZD/USD OTC","EUR/JPY OTC","EUR/GBP OTC","EUR/CHF OTC","EUR/NZD OTC","GBP/JPY OTC","AUD/JPY OTC","AUD/CAD OTC","AUD/CHF OTC","USD/CNH OTC","USD/INR OTC","USD/BRL OTC","USD/MXN OTC","USD/ARS OTC","USD/CLP OTC","USD/PHP OTC","USD/PKR OTC","USD/VND OTC","USD/RUB OTC","ZAR/USD OTC","UAH/USD OTC","KES/USD OTC","NGN/USD OTC","MAD/USD OTC","LBP/USD OTC","AED/CNY OTC","TND/USD OTC"]},
+commodity:{forex:["Gold","Silver","Brent Oil","WTI Crude Oil","Natural Gas","Platinum spot","Palladium spot"],otc:["Gold OTC","Silver OTC","Brent Oil OTC","WTI Crude Oil OTC","Natural Gas OTC","Platinum spot OTC","Palladium spot OTC"]},
+stock:{forex:["Apple","Microsoft","Tesla","Amazon","Netflix","Alibaba","McDonald's","Intel","Cisco","NVIDIA","AMD","Facebook","Boeing","VISA","JPMorgan Chase"],otc:["Apple OTC","Microsoft OTC","Tesla OTC","Amazon OTC","Netflix OTC","Alibaba OTC","McDonald's OTC","Intel OTC","Cisco OTC","Advanced Micro Devices OTC","FACEBOOK INC OTC","Boeing Company OTC","VISA OTC","Coinbase Global OTC","Palantir Technologies OTC","GameStop Corp OTC","Pfizer Inc OTC","Johnson & Johnson OTC","ExxonMobil OTC","FedEx OTC","American Express OTC","Citigroup Inc OTC","Marathon Digital Holdings OTC","VIX OTC"]},
+crypto:{forex:["Bitcoin","Ethereum","Litecoin","Bitcoin/GBP","Bitcoin/JPY","BCH/EUR","BCH/GBP","BCH/JPY","Chainlink"],otc:["Bitcoin OTC","Ethereum OTC","Litecoin OTC","BNB OTC","Solana OTC","Cardano OTC","Dogecoin OTC","Polkadot OTC","Chainlink OTC","Avalanche OTC","Toncoin OTC","TRON OTC","Polygon OTC","Bitcoin ETF OTC"]},
+index:{forex:["US100","SP500","DJI30","JPN225","D30/EUR","E50/EUR","CAC 40","AUS 200"],otc:["US100 OTC","SP500 OTC","DJI30 OTC","JPN225 OTC","D30EUR OTC","E50EUR OTC","E35EUR OTC","100GBP OTC","F40EUR OTC","AUS 200 OTC"]}
 };
-const lang=document.getElementById('lang');
-function setLang(l){
- document.documentElement.lang=l;
- document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(words[l][k])el.textContent=words[l][k]});
- document.querySelector('#market option[value="forex"]').textContent=words[l].marketForex;
- document.querySelector('#market option[value="otc"]').textContent=words[l].marketOtc;
-}
-lang.addEventListener('change',e=>setLang(e.target.value));
-document.querySelectorAll('[data-pair]').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('pair').value=btn.dataset.pair}));
-document.getElementById('analyze').addEventListener('click',()=>{
- const pair=document.getElementById('pair').value.trim().toUpperCase();
- const market=document.getElementById('market').value;
- const timeframe=document.getElementById('timeframe').value;
- if(!/^[A-Z]{3}\/[A-Z]{3}$/.test(pair)){
-   alert(lang.value==='ru'?'Введите пару в формате EUR/USD.':lang.value==='en'?'Enter a pair in the format EUR/USD.':'Введи пару у форматі EUR/USD.');
-   return;
- }
- document.getElementById('pairOut').textContent=pair+' · '+timeframe+' · '+market.toUpperCase();
- document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-</script>
-</body>
-</html>
+const labels={uk:{title:"Аналіз ринку",subtitle:"Розумний помічник для аналізу активів Pocket Option",settings:"Налаштування аналізу",category:"Категорія активу",market:"Тип ринку",time:"Таймфрейм",asset:"Актив",search:"Пошук активу",analyze:"Почати аналіз",hint:"Каталог є довідковим. Доступність активів змінюється на Pocket Option.",result:"Результат аналізу",waitingData:"Очікуємо підключення ринкових даних",noSignalTitle:"Сигнал поки недоступний",noSignal:"SMART AI не показує UP/DOWN або відсоток без реальних даних.",direction:"Напрямок",confidence:"Впевненість AI",quotes:"Котирування",offline:"Не підключені",model:"AI-модель",inactive:"Не активна",otcNote:"Для точного OTC-аналізу потрібні котирування саме цього активу з Pocket Option. Forex-котирування не є їхньою заміною.",next:"Наступні етапи",s1:"Підключити джерело реальних котирувань.",s2:"Звірити котирування з графіком Pocket Option.",s3:"Додати індикатори та AI-аналіз.",s4:"Перевірити точність на історії без реальних угод.",footer:"Інструмент аналізу, не фінансова рекомендація",currency:"Валютні пари",commodity:"Сировина",stock:"Акції",crypto:"Криптовалюти",index:"Індекси",none:"Нічого не знайдено",found:"Знайдено активів:"},
+ru:{title:"Анализ рынка",subtitle:"Умный помощник для анализа активов Pocket Option",settings:"Настройки анализа",category:"Категория актива",market:"Тип рынка",time:"Таймфрейм",asset:"Актив",search:"Поиск актива",analyze:"Начать анализ",hint:"Каталог справочный. Доступность активов на Pocket Option меняется.",result:"Результат анализа",waitingData:"Ожидаем подключения рыночных данных",noSignalTitle:"Сигнал пока недоступен",noSignal:"SMART AI не показывает UP/DOWN или процент без реальных данных.",direction:"Направление",confidence:"Уверенность AI",quotes:"Котировки",offline:"Не подключены",model:"AI-модель",inactive:"Не активна",otcNote:"Для точного OTC-анализа нужны котировки этого актива с Pocket Option. Forex-котировки не являются их заменой.",next:"Следующие этапы",s1:"Подключить источник реальных котировок.",s2:"Сверить котировки с графиком Pocket Option.",s3:"Добавить индикаторы и AI-анализ.",s4:"Проверить точность на истории без реальных сделок.",footer:"Инструмент анализа, не финансовая рекомендация",currency:"Валютные пары",commodity:"Сырьё",stock:"Акции",crypto:"Криптовалюты",index:"Индексы",none:"Ничего не найдено",found:"Найдено активов:"},
+en:{title:"Market analysis",subtitle:"A smart assistant for Pocket Option assets",settings:"Analysis settings",category:"Asset category",market:"Market type",time:"Timeframe",asset:"Asset",search:"Search assets",analyze:"Start analysis",hint:"This is a reference catalog. Pocket Option availability changes.",result:"Analysis result",waitingData:"Waiting for market data connection",noSignalTitle:"Signal is not available yet",noSignal:"SMART AI does not show UP/DOWN or a percentage without real data.",direction:"Direction",confidence:"AI confidence",quotes:"Quotes",offline:"Not connected",model:"AI model",inactive:"Inactive",otcNote:"Accurate OTC analysis requires quotes for this exact asset from Pocket Option. Forex quotes are not a substitute.",next:"Next steps",s1:"Connect a real quote data source.",s2:"Compare quotes with the Pocket Option chart.",s3:"Add indicators and AI analysis.",s4:"Backtest accuracy without real trades.",footer:"Analysis tool, not a financial recommendation",currency:"Currency pairs",commodity:"Commodities",stock:"Stocks",crypto:"Cryptocurrencies",index:"Indices",none:"No assets found",found:"Assets found:"}
+};
+const $=id=>document.getElementById(id), category=$('category'),market=$('market'),asset=$('asset'),search=$('search'),lang=$('lang');
+function updateAssets(){const cat=category.value,kind=market.value,q=search.value.trim().toLowerCase();const list=(catalog[cat][kind]||[]).filter(x=>x.toLowerCase().includes(q));asset.innerHTML='';list.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;asset.appendChild(o)});$('count').textContent=labels[lang.value].found+' '+list.length;if(!list.length){const o=document.createElement('option');o.textContent=labels[lang.value].none;o.value='';asset.appendChild(o)}}
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(labels[l][k])el.textContent=labels[l][k]});[...category.options].forEach(o=>o.textContent=labels[l][o.value]);updateAssets()}
+category.addEventListener('change',updateAssets);market.addEventListener('change',updateAssets);search.addEventListener('input',updateAssets);lang.addEventListener('change',e=>setLang(e.target.value));
+$('analyze').addEventListener('click',()=>{$('assetOut').textContent=(asset.value||'—')+' · '+$('timeframe').value+' · '+market.value.toUpperCase();$('result').scrollIntoView({behavior:'smooth',block:'nearest'})});
+setLang('uk');
+</script></body></html>
