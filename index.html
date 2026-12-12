@@ -8,39 +8,40 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080e19;color:#edf3ff;font-family:Arial,sans-serif}
-header{background:#111c2e;padding:17px;border-bottom:1px solid #293b56;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#38dca0}
-.logo span{color:#fff}
+header{background:#111c2e;padding:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293b56}
+.logo{font-size:25px;font-weight:bold;color:#38dda0}
+.logo span{color:white}
 main{max-width:950px;margin:auto;padding:12px}
 .panel{background:#111c2e;border:1px solid #293b56;border-radius:13px;padding:14px;margin-bottom:13px}
 h2{font-size:17px;margin:3px 0 13px}
-button,select,input{background:#192941;color:#fff;border:1px solid #3a4c68;border-radius:8px;padding:11px;font-size:14px}
+button,select,input{background:#192941;color:white;border:1px solid #3a4c68;border-radius:8px;padding:11px;font-size:14px}
 button{cursor:pointer}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
-.tabs button.active{background:#147c59;border-color:#25d99b}
-.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.toolbar button.active{background:#176fc2}
+.tabs,.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1}
+.active{background:#176c51!important;border-color:#38dda0!important}
 .coins{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.coin{background:#192941;border:1px solid #30435e;border-radius:9px;padding:11px;cursor:pointer;min-width:0}
-.coin.selected{border-color:#36dba0}
-.coin b{display:block;font-size:14px;margin-bottom:7px}
-.coin small{color:#9aabc3}
-.coin .quote{font-weight:bold;font-size:14px;margin-top:6px;overflow-wrap:anywhere}
-.up{color:#35dda0}.down{color:#ff6879}
-.muted{color:#94a5bf;font-size:12px;line-height:1.5}
-select,input{max-width:100%}
-#search{flex:1;min-width:130px}
-#chart{width:100%;height:270px;display:block;background:#0b1423;border-radius:8px}
-.price{font-size:27px;font-weight:bold;margin:7px 0}
+.coin{background:#192941;border:1px solid #30435e;border-radius:9px;padding:11px;cursor:pointer}
+.coin.selected{border-color:#38dda0}
+.coin b{display:block;margin-bottom:6px}
+.coin small,.muted{color:#94a5bf;font-size:12px}
+.coin .quote{font-weight:bold;margin-top:6px}
+.up,.green{color:#35dda0}.down,.red{color:#ff6879}.yellow{color:#ffd16c}
+#search{flex:1;min-width:120px}
+#chart{width:100%;height:260px;display:block;background:#0b1423;border-radius:8px}
+.price{font-size:26px;font-weight:bold;margin:8px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat{background:#192941;padding:12px;border-radius:9px;min-width:0}
 .stat small{display:block;color:#9aabc3;margin-bottom:7px}
-.stat b{font-size:15px;overflow-wrap:anywhere}
-.signal{background:#192941;border-radius:10px;padding:17px;text-align:center;margin-top:10px}
-.signal strong{font-size:24px;display:block;margin:9px}
-.green{color:#35dda0}.red{color:#ff6879}.yellow{color:#ffd16c}
-#status{color:#ffd16c;font-size:12px;margin-top:8px}
+.stat b{font-size:14px;overflow-wrap:anywhere}
+.signal{background:#192941;border-radius:10px;padding:16px;text-align:center;margin:10px 0}
+.signal strong{font-size:24px;display:block;margin:8px}
+.reason{padding:10px;background:#192941;border-radius:8px;margin-top:8px;font-size:13px;line-height:1.6}
+.tfrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tf{background:#192941;padding:10px;border-radius:8px;text-align:center}
+.tf b{display:block;margin-top:6px}
+#status{font-size:12px;color:#ffd16c;margin-top:10px}
 .full{width:100%;background:#176c51;border:0;font-weight:bold}
+.history{font-size:12px;line-height:1.7;color:#b6c4d8}
 footer{text-align:center;color:#71829b;font-size:11px;padding:15px}
 @media(min-width:600px){.coins{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -48,13 +49,12 @@ footer{text-align:center;color:#71829b;font-size:11px;padding:15px}
 <body>
 <header>
  <div class="logo">SMART <span>AI</span></div>
- <select id="language" aria-label="Language">
+ <select id="language">
   <option value="uk">Українська</option>
   <option value="ru">Русский</option>
   <option value="en">English</option>
  </select>
 </header>
-
 <main>
  <div class="panel">
   <div class="tabs">
@@ -65,15 +65,13 @@ footer{text-align:center;color:#71829b;font-size:11px;padding:15px}
  </div>
 
  <div class="panel">
-  <h2 id="marketTitle">Головні криптовалюти</h2>
+  <h2>Криптовалютний ринок</h2>
   <div class="toolbar">
    <input id="search" placeholder="Знайти монету: LTC, AVAX...">
    <button id="addCoin">Знайти</button>
   </div>
-  <div class="coins" id="coins">
-   <div class="muted">Завантаження цін...</div>
-  </div>
-  <p class="muted">Ціна та зміна за 24 години. Натисни на монету для аналізу.</p>
+  <div class="coins" id="coins">Завантаження...</div>
+  <p class="muted">Натисни на монету, щоб відкрити її аналіз.</p>
  </div>
 
  <div class="panel">
@@ -89,288 +87,287 @@ footer{text-align:center;color:#71829b;font-size:11px;padding:15px}
   <div class="price" id="price">—</div>
   <div class="muted" id="change">—</div>
   <canvas id="chart"></canvas>
-  <div class="muted">Зелені свічки — ціна зросла. Червоні — впала.</div>
+  <p class="muted">Свічки та EMA 9 / EMA 21.</p>
  </div>
 
  <div class="panel">
-  <h2 id="analysisTitle">SMART AI — технічний аналіз</h2>
+  <h2>SMART AI · Аналіз ринку</h2>
   <div class="signal">
-   <div class="muted" id="signalLabel">Поточний сигнал</div>
+   <div class="muted">Основний сигнал</div>
    <strong id="signal" class="yellow">ОЧІКУВАННЯ</strong>
-   <div class="muted" id="explanation">Збираємо ринкові дані...</div>
+   <div class="muted" id="explanation">Аналізуємо ринок...</div>
   </div>
-  <div class="stats" style="margin-top:10px">
+  <h2>Підтвердження таймфреймів</h2>
+  <div class="tfrow">
+   <div class="tf"><small>1 хв</small><b id="tf1">—</b></div>
+   <div class="tf"><small>5 хв</small><b id="tf5">—</b></div>
+   <div class="tf"><small>15 хв</small><b id="tf15">—</b></div>
+  </div>
+  <h2 style="margin-top:16px">Індикатори</h2>
+  <div class="stats">
    <div class="stat"><small>RSI (14)</small><b id="rsi">—</b></div>
+   <div class="stat"><small>MACD</small><b id="macd">—</b></div>
    <div class="stat"><small>EMA 9</small><b id="ema9">—</b></div>
    <div class="stat"><small>EMA 21</small><b id="ema21">—</b></div>
-   <div class="stat"><small>MACD</small><b id="macd">—</b></div>
-   <div class="stat"><small id="strengthLabel">Збіг індикаторів</small><b id="strength">—</b></div>
-   <div class="stat"><small>Остання ціна</small><b id="analysisPrice">—</b></div>
+   <div class="stat"><small>EMA 50</small><b id="ema50">—</b></div>
+   <div class="stat"><small>EMA 200</small><b id="ema200">—</b></div>
+   <div class="stat"><small>Обсяг</small><b id="volume">—</b></div>
+   <div class="stat"><small>Збіг індикаторів</small><b id="strength">—</b></div>
   </div>
  </div>
 
  <div class="panel">
-  <h2 id="zonesTitle">Рівні Spot</h2>
+  <h2>Торгові орієнтири Futures</h2>
   <div class="stats">
-   <div class="stat"><small id="supportLabel">Можлива підтримка</small><b id="support">—</b></div>
-   <div class="stat"><small id="resistanceLabel">Можливий опір</small><b id="resistance">—</b></div>
+   <div class="stat"><small>Можливий вхід</small><b id="entry">—</b></div>
+   <div class="stat"><small>Stop Loss</small><b id="sl">—</b></div>
+   <div class="stat"><small>Take Profit 1</small><b id="tp1">—</b></div>
+   <div class="stat"><small>Take Profit 2</small><b id="tp2">—</b></div>
   </div>
-  <p class="muted" id="zoneInfo">Орієнтовні рівні за останніми свічками.</p>
+  <p class="muted">Розрахункові орієнтири за волатильністю та напрямком. Не є готовою торговою командою.</p>
  </div>
 
  <div class="panel">
-  <button class="full" id="refresh">ОНОВИТИ ДАНІ</button>
+  <h2>Рівні ринку Spot</h2>
+  <div class="stats">
+   <div class="stat"><small>Підтримка</small><b id="support">—</b></div>
+   <div class="stat"><small>Опір</small><b id="resistance">—</b></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Історія сигналів</h2>
+  <div id="history" class="history">Поки немає сигналів.</div>
+ </div>
+
+ <div class="panel">
+  <button class="full" id="refresh">ОНОВИТИ АНАЛІЗ</button>
   <div id="status">Підключення до Binance...</div>
  </div>
-
- <p class="muted">SMART AI показує технічний аналіз, а не гарантію прибутку. Сигнали не є персональною фінансовою рекомендацією. Торгівля Futures має високий ризик. Автоматичне відкриття угод не виконується.</p>
+ <p class="muted">SMART AI аналізує відкриті дані Binance. Індикатори та сигнали не гарантують прибутку. Futures має високий ризик. Сайт не відкриває угоди автоматично.</p>
 </main>
-<footer>SMART AI · Binance market data</footer>
+<footer>SMART AI · Market intelligence</footer>
 
 <script>
 const $=id=>document.getElementById(id);
+const coins=["BTC","ETH","SOL","BNB","XRP","DOGE","ADA","LINK"];
+const icons={BTC:"₿",ETH:"◆",SOL:"≋",BNB:"◆",XRP:"X",DOGE:"Ð",ADA:"A",LINK:"⬡"};
+let mode="futures",symbol="BTCUSDT",interval="1m",candles=[],tickers={},busy=false,history=[];
+let analysisToken=0;
 
-const translations={
-uk:{
-market:"Головні криптовалюти",loading:"Завантаження...",error:"Помилка завантаження. Спробуй ще раз.",
-wait:"ОЧІКУВАННЯ",long:"LONG ↑",short:"SHORT ↓",
-buy:"МОЖЛИВА ЗОНА ПОКУПКИ",sell:"МОЖЛИВЕ ЗНИЖЕННЯ",
-modeF:"Binance USDT-M Futures",modeS:"Binance Spot",
-analysis:"SMART AI — технічний аналіз",zones:"Рівні Spot",
-support:"Можлива підтримка",resistance:"Можливий опір",
-explain:"Сигнал формується за EMA, RSI та MACD.",
-strength:"Збіг індикаторів",signal:"Поточний сигнал",
-zone:"Орієнтовні рівні за останніми свічками.",
-refresh:"ОНОВИТИ ДАНІ",noData:"Немає достатньо даних для сигналу",
-notFound:"Монету не знайдено або Binance її не підтримує."
-},
-ru:{
-market:"Главные криптовалюты",loading:"Загрузка...",error:"Ошибка загрузки. Попробуй ещё раз.",
-wait:"ОЖИДАНИЕ",long:"LONG ↑",short:"SHORT ↓",
-buy:"ВОЗМОЖНАЯ ЗОНА ПОКУПКИ",sell:"ВОЗМОЖНОЕ СНИЖЕНИЕ",
-modeF:"Binance USDT-M Futures",modeS:"Binance Spot",
-analysis:"SMART AI — технический анализ",zones:"Уровни Spot",
-support:"Возможная поддержка",resistance:"Возможное сопротивление",
-explain:"Сигнал формируется по EMA, RSI и MACD.",
-strength:"Совпадение индикаторов",signal:"Текущий сигнал",
-zone:"Примерные уровни по последним свечам.",
-refresh:"ОБНОВИТЬ ДАННЫЕ",noData:"Недостаточно данных для сигнала",
-notFound:"Монета не найдена или Binance её не поддерживает."
-},
-en:{
-market:"Main cryptocurrencies",loading:"Loading...",error:"Loading error. Try again.",
-wait:"WAIT",long:"LONG ↑",short:"SHORT ↓",
-buy:"POSSIBLE BUY ZONE",sell:"POSSIBLE DECLINE",
-modeF:"Binance USDT-M Futures",modeS:"Binance Spot",
-analysis:"SMART AI — technical analysis",zones:"Spot levels",
-support:"Possible support",resistance:"Possible resistance",
-explain:"Signal is based on EMA, RSI and MACD.",
-strength:"Indicator agreement",signal:"Current signal",
-zone:"Approximate levels based on recent candles.",
-refresh:"REFRESH DATA",noData:"Not enough data for a signal",
-notFound:"Coin not found or not supported by Binance."
-}
-};
-
-let lang="uk",mode="futures",symbol="BTCUSDT",interval="1m";
-let candles=[],tickerMap={},busy=false;
-const defaultCoins=["BTC","ETH","SOL","BNB","XRP","DOGE","ADA","LINK"];
-
-function tr(key){return translations[lang][key]||key}
 function base(){return mode==="futures"?"https://fapi.binance.com":"https://api.binance.com"}
-function priceFmt(n){
- return Number(n).toLocaleString("en-US",{maximumFractionDigits:8});
-}
-async function getJSON(url){
+function pathK(){return mode==="futures"?"/fapi/v1/klines":"/api/v3/klines"}
+function pathT(){return mode==="futures"?"/fapi/v1/ticker/24hr":"/api/v3/ticker/24hr"}
+function fmt(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:8})}
+function status(s){$("status").textContent=s}
+async function json(url){
  const r=await fetch(url,{cache:"no-store"});
- if(!r.ok)throw new Error("HTTP "+r.status);
+ if(!r.ok)throw Error("Binance HTTP "+r.status);
  return r.json();
-}
-function setStatus(msg){$("status").textContent=msg}
-
-function applyLanguage(){
- $("marketTitle").textContent=tr("market");
- $("analysisTitle").textContent=tr("analysis");
- $("zonesTitle").textContent=tr("zones");
- $("supportLabel").textContent=tr("support");
- $("resistanceLabel").textContent=tr("resistance");
- $("strengthLabel").textContent=tr("strength");
- $("signalLabel").textContent=tr("signal");
- $("zoneInfo").textContent=tr("zone");
- $("refresh").textContent=tr("refresh");
- $("modeInfo").textContent=mode==="futures"?tr("modeF"):tr("modeS");
 }
 function setMode(m){
  mode=m;
  $("futuresBtn").classList.toggle("active",m==="futures");
  $("spotBtn").classList.toggle("active",m==="spot");
- applyLanguage();
+ $("modeInfo").textContent=m==="futures"?"Binance USDT-M Futures":"Binance Spot";
  loadAll();
 }
 $("futuresBtn").onclick=()=>setMode("futures");
 $("spotBtn").onclick=()=>setMode("spot");
-$("language").onchange=e=>{lang=e.target.value;applyLanguage();renderCoins()};
 
-function renderCoins(){
- const box=$("coins");
- box.innerHTML="";
- defaultCoins.forEach(c=>addCoinCard(c,box));
-}
-function addCoinCard(c,box){
- const d=tickerMap[c+"USDT"];
- const div=document.createElement("div");
- div.className="coin"+(symbol===c+"USDT"?" selected":"");
- const pct=d?Number(d.priceChangePercent):null;
- div.innerHTML="<b>"+c+" / USDT</b>"+
-  "<small>"+(d?priceFmt(d.lastPrice)+" USDT":"Завантаження")+"</small>"+
-  "<div class='quote "+(pct===null?"":pct>=0?"up":"down")+"'>"+
-  (pct===null?"—":(pct>=0?"↑ +":"↓ ")+pct.toFixed(2)+"%")+"</div>";
- div.onclick=()=>{symbol=c+"USDT";loadAll()};
- box.appendChild(div);
-}
 async function loadTickers(){
- const url=mode==="futures"?base()+"/fapi/v1/ticker/24hr":base()+"/api/v3/ticker/24hr";
- const data=await getJSON(url);
- tickerMap={};
- data.forEach(d=>{tickerMap[d.symbol]=d});
+ const data=await json(base()+pathT());
+ tickers={};
+ data.forEach(x=>tickers[x.symbol]=x);
  renderCoins();
 }
+function renderCoins(){
+ $("coins").innerHTML="";
+ coins.forEach(c=>{
+  const d=tickers[c+"USDT"];
+  const div=document.createElement("div");
+  div.className="coin"+(symbol===c+"USDT"?" selected":"");
+  const pct=d?Number(d.priceChangePercent):0;
+  div.innerHTML="<b>"+icons[c]+" &nbsp;"+c+"/USDT</b><small>"+(d?fmt(d.lastPrice)+" USDT":"Немає даних")+"</small><div class='quote "+(pct>=0?"up":"down")+"'>"+(d?(pct>=0?"↑ +":"↓ ")+pct.toFixed(2)+"%":"—")+"</div>";
+  div.onclick=()=>{symbol=c+"USDT";loadAll()};
+  $("coins").appendChild(div);
+ });
+}
 async function addCoin(){
- let c=$("search").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ let c=$("search").value.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/USDT$/,"");
  if(!c)return;
- if(c.endsWith("USDT"))c=c.slice(0,-4);
- symbol=c+"USDT";
- $("search").value="";
- await loadAll();
+ symbol=c+"USDT";$("search").value="";loadAll();
 }
 $("addCoin").onclick=addCoin;
-$("search").addEventListener("keydown",e=>{if(e.key==="Enter")addCoin()});
-
-$("timeframes").addEventListener("click",e=>{
+$("search").onkeydown=e=>{if(e.key==="Enter")addCoin()};
+$("timeframes").onclick=e=>{
  if(!e.target.dataset.time)return;
  interval=e.target.dataset.time;
  document.querySelectorAll("#timeframes button").forEach(b=>b.classList.toggle("active",b===e.target));
  loadAll();
-});
+};
 
+function ema(a,n){
+ let k=2/(n+1),r=[a[0]];
+ for(let i=1;i<a.length;i++)r.push(a[i]*k+r[i-1]*(1-k));
+ return r;
+}
+function rsiCalc(a){
+ if(a.length<15)return 50;
+ let g=0,l=0;
+ for(let i=a.length-14;i<a.length;i++){
+  let d=a[i]-a[i-1];
+  if(d>0)g+=d;else l-=d;
+ }
+ if(l===0)return 100;
+ return 100-100/(1+g/l);
+}
+function indicators(data){
+ const c=data.map(x=>x.close);
+ const e9=ema(c,9),e21=ema(c,21),e50=ema(c,50),e200=ema(c,200);
+ const m12=ema(c,12),m26=ema(c,26);
+ const mac=m12.map((v,i)=>v-m26[i]);
+ const sig=ema(mac,9);
+ const rsi=rsiCalc(c);
+ const vol=data.map(x=>x.volume);
+ const avg=vol.slice(-21,-1).reduce((a,b)=>a+b,0)/Math.max(1,vol.slice(-21,-1).length);
+ const volumeRatio=vol.at(-1)/Math.max(avg,0.00000001);
+ let score=0;
+ if(e9.at(-1)>e21.at(-1))score++;
+ else score--;
+ if(e21.at(-1)>e50.at(-1))score++;
+ else score--;
+ if(e50.at(-1)>e200.at(-1))score++;
+ else score--;
+ if(mac.at(-1)>sig.at(-1))score++;
+ else score--;
+ if(rsi>50&&rsi<70)score++;
+ if(rsi<50&&rsi>30)score--;
+ return {e9:e9.at(-1),e21:e21.at(-1),e50:e50.at(-1),e200:e200.at(-1),rsi,macd:mac.at(-1)-sig.at(-1),score,volumeRatio,close:c.at(-1)};
+}
+function direction(x){
+ if(x.score>=3)return "LONG";
+ if(x.score<=-3)return "SHORT";
+ return "WAIT";
+}
+async function fetchCandles(tf,limit=220){
+ const u=base()+pathK()+"?symbol="+encodeURIComponent(symbol)+"&interval="+tf+"&limit="+limit;
+ const d=await json(u);
+ return d.map(x=>({time:x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]}));
+}
 async function loadAll(){
  if(busy)return;
- busy=true;
- setStatus(tr("loading"));
+ busy=true;const token=++analysisToken;
+ status("Завантаження ринкових даних...");
  try{
-  await Promise.all([loadTickers(),loadChart()]);
-  setStatus("Binance · "+(mode==="futures"?"Futures":"Spot")+" · "+new Date().toLocaleTimeString());
+  await loadTickers();
+  const selected=await fetchCandles(interval,220);
+  if(token!==analysisToken)return;
+  candles=selected;
+  $("chartTitle").textContent=symbol;
+  const ticker=tickers[symbol];
+  $("price").textContent=fmt(ticker?Number(ticker.lastPrice):candles.at(-1).close)+" USDT";
+  $("change").textContent=ticker?"Зміна за 24 години: "+Number(ticker.priceChangePercent).toFixed(2)+"%":"";
+  drawChart();
+  const [a,b,c]=await Promise.all([
+   fetchCandles("1m",220),fetchCandles("5m",220),fetchCandles("15m",220)
+  ]);
+  if(token!==analysisToken)return;
+  const x1=indicators(a),x5=indicators(b),x15=indicators(c);
+  const main=indicators(candles);
+  showAnalysis(main,x1,x5,x15);
+  status("Дані Binance оновлено · "+new Date().toLocaleTimeString());
  }catch(e){
-  setStatus(tr("error")+" "+e.message);
+  status("Помилка: "+e.message+" · Перевір з'єднання.");
  }finally{busy=false}
 }
-
-async function loadChart(){
- const path=mode==="futures"?"/fapi/v1/klines":"/api/v3/klines";
- const url=base()+path+"?symbol="+encodeURIComponent(symbol)+"&interval="+interval+"&limit=100";
- const data=await getJSON(url);
- if(!Array.isArray(data)||!data.length)throw new Error(tr("notFound"));
- candles=data.map(x=>({time:x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4]}));
- const ticker=tickerMap[symbol];
- const last=candles[candles.length-1].close;
- $("chartTitle").textContent=symbol.replace("USDT","")+" / USDT";
- $("price").textContent=priceFmt(ticker?Number(ticker.lastPrice):last)+" USDT";
- $("change").textContent=ticker?
-  (Number(ticker.priceChangePercent)>=0?"↑ +":"↓ ")+Number(ticker.priceChangePercent).toFixed(2)+"% за 24 години":"";
- $("analysisPrice").textContent=priceFmt(last);
- drawChart();
- analyze();
+function showAnalysis(x,a,b,c){
+ $("rsi").textContent=x.rsi.toFixed(1);
+ $("macd").textContent=x.macd.toFixed(6);
+ $("ema9").textContent=fmt(x.e9);
+ $("ema21").textContent=fmt(x.e21);
+ $("ema50").textContent=fmt(x.e50);
+ $("ema200").textContent=fmt(x.e200);
+ $("volume").textContent=x.volumeRatio.toFixed(2)+"× від середнього";
+ const d1=direction(a),d5=direction(b),d15=direction(c);
+ ["tf1","tf5","tf15"].forEach((id,i)=>{
+  const v=[d1,d5,d15][i];
+  $(id).textContent=v;
+  $(id).className=v==="LONG"?"green":v==="SHORT"?"red":"yellow";
+ });
+ const all=[d1,d5,d15];
+ const long=all.filter(v=>v==="LONG").length;
+ const short=all.filter(v=>v==="SHORT").length;
+ let signal="WAIT";
+ if(long>=2&&x.score>=2)signal="LONG";
+ if(short>=2&&x.score<=-2)signal="SHORT";
+ if(mode==="spot"&&signal==="LONG"&&x.rsi>65)signal="WAIT";
+ const title=mode==="spot"?(signal==="LONG"?"МОЖЛИВА ЗОНА ПОКУПКИ":signal==="SHORT"?"РИЗИК ЗНИЖЕННЯ":"ОЧІКУВАННЯ"):signal;
+ $("signal").textContent=title;
+ $("signal").className=signal==="LONG"?"green":signal==="SHORT"?"red":"yellow";
+ $("strength").textContent=Math.round(Math.abs(x.score)/6*100)+"%";
+ let reasons=[];
+ reasons.push("EMA: "+(x.e9>x.e21?"короткий тренд висхідний":"короткий тренд низхідний"));
+ reasons.push("RSI: "+x.rsi.toFixed(1)+(x.rsi>=70?" — висока перекупленість":x.rsi<=30?" — перепроданість":" — середня зона"));
+ reasons.push("MACD: "+(x.macd>0?"позитивний імпульс":"негативний імпульс"));
+ reasons.push("Обсяг: "+(x.volumeRatio>1.3?"вище середнього": "без сильного підтвердження"));
+ reasons.push("Таймфрейми: 1m "+d1+", 5m "+d5+", 15m "+d15);
+ $("explanation").textContent=reasons.join(" · ");
+ const last=x.close;
+ const recent=candles.slice(-20);
+ const low=Math.min(...recent.map(z=>z.low));
+ const high=Math.max(...recent.map(z=>z.high));
+ const risk=Math.max((high-low)*0.7,last*0.002);
+ $("entry").textContent=signal==="WAIT"?"—":fmt(last);
+ $("sl").textContent=signal==="LONG"?fmt(last-risk):signal==="SHORT"?fmt(last+risk):"—";
+ $("tp1").textContent=signal==="LONG"?fmt(last+risk*1.5):signal==="SHORT"?fmt(last-risk*1.5):"—";
+ $("tp2").textContent=signal==="LONG"?fmt(last+risk*2.2):signal==="SHORT"?fmt(last-risk*2.2):"—";
+ $("support").textContent=fmt(low);
+ $("resistance").textContent=fmt(high);
+ const item=new Date().toLocaleTimeString()+" · "+symbol+" · "+signal+" · RSI "+x.rsi.toFixed(1);
+ if(history[0]!==item)history.unshift(item);
+ history=history.slice(0,8);
+ $("history").innerHTML=history.map(v=>"<div>"+v+"</div>").join("");
 }
-
 function drawChart(){
- const canvas=$("chart");
- const rect=canvas.getBoundingClientRect();
- const w=Math.max(280,rect.width);
- const h=270;
- const dpr=window.devicePixelRatio||1;
+ const canvas=$("chart"),w=canvas.clientWidth||300,h=260,dpr=devicePixelRatio||1;
  canvas.width=w*dpr;canvas.height=h*dpr;
- const ctx=canvas.getContext("2d");
- ctx.scale(dpr,dpr);
+ const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
  ctx.clearRect(0,0,w,h);
  if(!candles.length)return;
- const min=Math.min(...candles.map(c=>c.low));
- const max=Math.max(...candles.map(c=>c.high));
- const range=max-min||1;
- const pad=15;
+ const min=Math.min(...candles.map(x=>x.low));
+ const max=Math.max(...candles.map(x=>x.high));
+ const range=max-min||1,pad=12;
  const y=v=>pad+(max-v)/range*(h-pad*2);
- ctx.strokeStyle="#263750";ctx.lineWidth=1;
+ ctx.strokeStyle="#263750";
  for(let i=0;i<5;i++){
   let yy=pad+i*(h-pad*2)/4;
   ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
  }
- const step=w/candles.length;
- const cw=Math.max(2,step*.62);
+ const step=w/candles.length,cw=Math.max(2,step*.65);
  candles.forEach((c,i)=>{
-  const x=i*step+step/2;
-  const green=c.close>=c.open;
+  const x=i*step+step/2,green=c.close>=c.open;
   ctx.strokeStyle=green?"#35dda0":"#ff6879";
   ctx.fillStyle=ctx.strokeStyle;
   ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
-  const top=y(Math.max(c.open,c.close));
-  const bottom=y(Math.min(c.open,c.close));
-  ctx.fillRect(x-cw/2,top,cw,Math.max(1,bottom-top));
+  ctx.fillRect(x-cw/2,y(Math.max(c.open,c.close)),cw,Math.max(1,Math.abs(y(c.open)-y(c.close))));
+ });
+ const closes=candles.map(c=>c.close);
+ [ema(closes,9),ema(closes,21)].forEach((arr,j)=>{
+  ctx.strokeStyle=j===0?"#ffd16c":"#56aaff";ctx.lineWidth=1.4;
+  ctx.beginPath();
+  arr.forEach((v,i)=>{const x=i*step+step/2;if(i===0)ctx.moveTo(x,y(v));else ctx.lineTo(x,y(v))});
+  ctx.stroke();
  });
 }
-
-function ema(values,n){
- const k=2/(n+1),out=[values[0]];
- for(let i=1;i<values.length;i++)out.push(values[i]*k+out[i-1]*(1-k));
- return out;
-}
-function rsiCalc(v){
- if(v.length<15)return 50;
- let gain=0,loss=0;
- for(let i=v.length-14;i<v.length;i++){
-  const d=v[i]-v[i-1];
-  if(d>0)gain+=d;else loss-=d;
- }
- if(loss===0)return 100;
- return 100-100/(1+gain/loss);
-}
-function analyze(){
- const closes=candles.map(c=>c.close);
- if(closes.length<30){$("explanation").textContent=tr("noData");return}
- const e9=ema(closes,9),e21=ema(closes,21);
- const m12=ema(closes,12),m26=ema(closes,26);
- const macd=m12.map((v,i)=>v-m26[i]);
- const signalLine=ema(macd,9);
- const histogram=macd.at(-1)-signalLine.at(-1);
- const rsi=rsiCalc(closes);
- const up=e9.at(-1)>e21.at(-1);
- const macdUp=histogram>0;
- let score=0;
- if(up)score++;
- if(macdUp)score++;
- if(rsi>50&&rsi<70)score++;
- if(!up)score--;
- if(!macdUp)score--;
- if(rsi<50&&rsi>30)score--;
- let text=tr("wait"),cls="yellow",explain=tr("explain");
- if(score>=2&&rsi<70){text=mode==="futures"?tr("long"):tr("buy");cls="green"}
- else if(score<=-2){text=mode==="futures"?tr("short"):tr("sell");cls="red"}
- $("signal").textContent=text;
- $("signal").className=cls;
- $("explanation").textContent=explain;
- $("rsi").textContent=rsi.toFixed(1);
- $("ema9").textContent=priceFmt(e9.at(-1));
- $("ema21").textContent=priceFmt(e21.at(-1));
- $("macd").textContent=histogram.toFixed(5);
- $("strength").textContent=Math.round(Math.abs(score)/3*100)+"%";
- const lows=candles.map(c=>c.low),highs=candles.map(c=>c.high);
- $("support").textContent=priceFmt(Math.min(...lows));
- $("resistance").textContent=priceFmt(Math.max(...highs));
-}
-
 $("refresh").onclick=loadAll;
+$("language").onchange=e=>{
+ const l=e.target.value;
+ document.documentElement.lang=l;
+};
 window.addEventListener("resize",drawChart);
-applyLanguage();
 loadAll();
-setInterval(()=>{loadAll()},15000);
+setInterval(loadAll,30000);
 </script>
 </body>
 </html>
